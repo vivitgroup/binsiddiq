@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حرير أزرق ملكي | BIN SEDDIK FABRIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Almarai:wght@300;400;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C0392B;--red-dark:#8B0000;--red-light:#E74C3C;--silver:#BDC3C7;--white:#FDFCFB;--cream:#F5F0EB;--text:#1A1A1A;--text-2:#555;--text-3:#888;--border:rgba(192,57,43,0.12);--grad-red:linear-gradient(135deg,#8B0000,#C0392B,#E74C3C);--font:'Almarai',sans-serif;--display:'Playfair Display',serif;--body:'Cormorant Garamond',serif;}
+[data-theme="dark"]{--white:#0A0A0A;--cream:#111;--text:#F0EDEA;--text-2:#BDC3C7;--text-3:#808B96;--border:rgba(192,57,43,.22);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--white);color:var(--text);direction:rtl;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:var(--grad-red);border-radius:2px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,252,251,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+[data-theme="dark"] nav{background:rgba(10,10,10,.93);}
+.logo-en{font-family:var(--display);font-size:18px;font-weight:700;background:var(--grad-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.15em;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;font-size:13px;color:var(--text-2);transition:color .2s;}
+.nav-links a:hover{color:var(--red);}
+.nav-right{display:flex;gap:12px;align-items:center;}
+.nav-btn{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text-2);padding:6px;transition:color .2s;position:relative;}
+.nav-btn:hover{color:var(--red);}
+.badge-dot{position:absolute;top:0;right:0;width:15px;height:15px;background:var(--grad-red);color:#fff;font-size:9px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+.product-detail{padding:88px 0 0;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+
+/* LEFT: IMAGES */
+.product-images{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;gap:12px;padding:32px 32px 32px 48px;}
+.thumbs{display:flex;flex-direction:column;gap:10px;width:72px;flex-shrink:0;}
+.thumb{width:72px;height:90px;border-radius:4px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .2s;}
+.thumb.active{border-color:var(--red);}
+.thumb-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:.6;}
+.main-image{flex:1;border-radius:8px;overflow:hidden;position:relative;cursor:zoom-in;}
+.main-img-display{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px;opacity:.35;transition:all .6s ease;position:relative;}
+.fabric-shimmer-big{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);animation:shimmerBig 3s infinite;}
+@keyframes shimmerBig{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.zoom-badge{position:absolute;top:16px;left:16px;background:rgba(0,0,0,.5);color:white;font-size:11px;padding:4px 10px;border-radius:12px;backdrop-filter:blur(10px);font-family:var(--font);}
+.badge-new{position:absolute;top:16px;right:16px;padding:5px 14px;background:var(--grad-red);color:#fff;font-size:11px;border-radius:2px;font-family:var(--font);}
+
+/* RIGHT: INFO */
+.product-info{padding:48px 48px 48px 32px;overflow-y:auto;}
+.breadcrumb{display:flex;gap:6px;font-size:12px;color:var(--text-3);margin-bottom:24px;}
+.breadcrumb a{text-decoration:none;color:var(--text-3);} .breadcrumb a:hover{color:var(--red);}
+.product-title{font-family:var(--display);font-size:clamp(28px,3vw,42px);font-weight:400;line-height:1.1;margin-bottom:6px;}
+.product-title-ar{font-size:18px;color:var(--text-2);margin-bottom:16px;font-family:var(--font);font-weight:300;}
+.product-rating{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.stars{color:#F59E0B;font-size:14px;letter-spacing:2px;}
+.rating-num{font-size:13px;color:var(--text-2);}
+.review-count{font-size:13px;color:var(--text-3);}
+.product-price-block{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;padding:20px;background:var(--cream);border-radius:8px;border:1px solid var(--border);}
+.main-price{font-family:var(--display);font-size:36px;font-weight:600;color:var(--red);}
+.old-price{font-size:18px;color:var(--text-3);text-decoration:line-through;}
+.price-save{font-size:12px;color:#27AE60;background:rgba(39,174,96,.1);padding:3px 10px;border-radius:12px;}
+.price-unit-note{font-size:12px;color:var(--text-3);margin-top:4px;}
+
+/* COLOR SELECTOR */
+.selector-group{margin-bottom:24px;}
+.selector-label{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;display:flex;justify-content:space-between;}
+.selected-val{color:var(--text-2);text-transform:none;letter-spacing:0;}
+.color-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.color-option{width:36px;height:36px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative;}
+.color-option:hover,.color-option.selected{border-color:var(--red);transform:scale(1.15);box-shadow:0 0 0 2px rgba(192,57,43,.2);}
+.color-option.selected::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:white;text-shadow:0 0 4px rgba(0,0,0,.5);}
+
+/* METERS CALCULATOR */
+.calc-section{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:24px;}
+.calc-title{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;}
+.calc-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;}
+.calc-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);font-family:var(--font);font-size:16px;font-weight:700;text-align:center;outline:none;transition:border-color .2s;}
+.calc-input:focus{border-color:var(--red);}
+.calc-btn{width:40px;height:40px;border:1px solid var(--border);border-radius:6px;background:none;cursor:pointer;font-size:18px;color:var(--text-2);transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.calc-btn:hover{border-color:var(--red);color:var(--red);}
+.calc-total{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.calc-total-label{font-size:13px;color:var(--text-3);}
+.calc-total-val{font-family:var(--display);font-size:20px;font-weight:600;color:var(--red);}
+
+/* CTA BUTTONS */
+.cta-buttons{display:flex;gap:12px;margin-bottom:28px;}
+.add-to-cart{flex:1;padding:16px;background:var(--grad-red);color:#fff;border:none;border-radius:4px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.add-to-cart:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 40px rgba(192,57,43,.35);}
+.wish-btn{width:56px;height:56px;border:1px solid var(--border);border-radius:4px;background:none;cursor:pointer;font-size:20px;transition:all .2s;display:flex;align-items:center;justify-content:center;color:var(--text-2);}
+.wish-btn:hover,.wish-btn.active{border-color:var(--red);color:var(--red);background:rgba(192,57,43,.05);}
+
+/* TRUST BADGES */
+.trust-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.trust-badge{text-align:center;padding:14px;background:var(--cream);border-radius:6px;border:1px solid var(--border);}
+.trust-icon{font-size:22px;margin-bottom:6px;}
+.trust-label{font-size:11px;color:var(--text-3);line-height:1.5;}
+
+/* DETAILS TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:28px;}
+.tab{padding:12px 20px;border:none;background:none;cursor:pointer;font-family:var(--font);font-size:13px;color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;}
+.tab.active,.tab:hover{color:var(--red);border-bottom-color:var(--red);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.detail-table{width:100%;border-collapse:collapse;}
+.detail-table td{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-2);}
+.detail-table td:first-child{font-size:12px;color:var(--text-3);width:140px;}
+.review-card{padding:16px;background:var(--cream);border-radius:8px;margin-bottom:12px;border:1px solid var(--border);}
+.review-header{display:flex;justify-content:space-between;margin-bottom:8px;}
+.review-author{font-weight:700;font-size:13px;}
+.review-date{font-size:11px;color:var(--text-3);}
+.review-text{font-size:13px;color:var(--text-2);line-height:1.7;}
+
+/* RELATED */
+.related-section{padding:60px 48px;background:var(--cream);}
+.related-title{font-family:var(--display);font-size:28px;color:var(--text);margin-bottom:32px;}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+@media(max-width:992px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .product-detail{grid-template-columns:1fr;}
+  .product-images{position:relative;top:0;height:auto;height:400px;padding:20px;}
+  .product-info{padding:24px 20px;}
+  .related-grid{grid-template-columns:repeat(2,1fr);}
+  .related-section{padding:40px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="logo-en">BIN SEDDIK</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">الرئيسية</a></li>
+    <li><a href="shop.html">الأقمشة</a></li>
+    <li><a href="branches.html">الفروع</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn">♡</button>
+    <button class="nav-btn" onclick="alert('السلة')">🛍️<span class="badge-dot">3</span></button>
+    <button class="nav-btn" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'':'dark')">🌙</button>
+  </div>
+</nav>
+
+<div class="product-detail">
+
+  <!-- IMAGES -->
+  <div class="product-images">
+    <div class="thumbs">
+      <div class="thumb active" onclick="switchImg(0, this)">
+        <div class="thumb-img" style="background:linear-gradient(135deg,#1B2A4A,#4A6FA5);">🌊</div>
+      </div>
+      <div class="thumb" onclick="switchImg(1, this)">
+        <div class="thumb-img" style="background:linear-gradient(135deg,#2E4FA3,#5DADE2);">💧</div>
+      </div>
+      <div class="thumb" onclick="switchImg(2, this)">
+        <div class="thumb-img" style="background:linear-gradient(135deg,#0A1020,#1B3A6B);">🌙</div>
+      </div>
+      <div class="thumb" onclick="switchImg(3, this)">
+        <div class="thumb-img" style="background:linear-gradient(135deg,#162A4A,#3B6FA8);">✨</div>
+      </div>
+    </div>
+    <div class="main-image">
+      <div class="main-img-display" id="main-img" style="background:linear-gradient(135deg,#1B2A4A,#2E4080,#4A6FA5);">
+        <div class="fabric-shimmer-big"></div>
+        🌊
+      </div>
+      <div class="zoom-badge">🔍 للتكبير</div>
+      <div class="badge-new">جديد</div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="product-info">
+    <div class="breadcrumb">
+      <a href="../index.html">الرئيسية</a> / <a href="shop.html">الأقمشة</a> / <span>حرير أزرق ملكي</span>
+    </div>
+
+    <h1 class="product-title">Royal Blue Silk</h1>
+    <div class="product-title-ar">حرير أزرق ملكي — طبيعي ١٠٠٪</div>
+
+    <div class="product-rating">
+      <div class="stars">★★★★★</div>
+      <div class="rating-num">٤.٩</div>
+      <div class="review-count">(١٢٤ تقييم)</div>
+    </div>
+
+    <div class="product-price-block">
+      <div>
+        <div style="display:flex;align-items:baseline;gap:12px;">
+          <div class="main-price" id="total-price">١٢٠ ر.س</div>
+          <div class="old-price">١٥٠ ر.س</div>
+          <div class="price-save">وفّري ٢٠٪</div>
+        </div>
+        <div class="price-unit-note">السعر لكل متر • الحد الأدنى للطلب: ٢ متر</div>
+      </div>
+    </div>
+
+    <!-- COLOR -->
+    <div class="selector-group">
+      <div class="selector-label">
+        <span>اللون</span>
+        <span class="selected-val" id="color-name">أزرق ملكي</span>
+      </div>
+      <div class="color-grid">
+        <div class="color-option selected" style="background:#1B3A6B;" title="أزرق ملكي" onclick="selectColor(this,'أزرق ملكي')"></div>
+        <div class="color-option" style="background:#2E4FA3;" title="أزرق سماوي" onclick="selectColor(this,'أزرق سماوي')"></div>
+        <div class="color-option" style="background:#0A1020;" title="أزرق غامق" onclick="selectColor(this,'أزرق غامق')"></div>
+        <div class="color-option" style="background:#5DADE2;" title="أزرق فاتح" onclick="selectColor(this,'أزرق فاتح')"></div>
+        <div class="color-option" style="background:#A9CCE3;" title="سيلفر أزرق" onclick="selectColor(this,'سيلفر أزرق')"></div>
+      </div>
+    </div>
+
+    <!-- METERS CALC -->
+    <div class="calc-section">
+      <div class="calc-title">احسبي الكمية المطلوبة</div>
+      <div class="calc-row">
+        <input type="number" class="calc-input" id="meters" value="3" min="2" max="100" onchange="updateTotal()">
+        <button class="calc-btn" onclick="updateMeters(-1)">−</button>
+        <button class="calc-btn" onclick="updateMeters(1)">+</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:6px;">متر • الحد الأدنى ٢ متر</div>
+      <div class="calc-total">
+        <span class="calc-total-label">الإجمالي</span>
+        <span class="calc-total-val" id="price-total">٣٦٠ ر.س</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-buttons">
+      <button class="add-to-cart" onclick="addToCart()">🛍️ أضيفي للسلة</button>
+      <button class="wish-btn" id="wish-btn" onclick="toggleWish()">♡</button>
+    </div>
+
+    <!-- TRUST -->
+    <div class="trust-badges">
+      <div class="trust-badge"><div class="trust-icon">✈️</div><div class="trust-label">شحن مجاني<br>فوق ٣٠٠ ر.س</div></div>
+      <div class="trust-badge"><div class="trust-icon">🔄</div><div class="trust-label">إرجاع مجاني<br>٧ أيام</div></div>
+      <div class="trust-badge"><div class="trust-icon">💎</div><div class="trust-label">جودة مضمونة<br>١٠٠٪ أصلي</div></div>
+    </div>
+
+    <!-- DELIVERY -->
+    <div style="background:rgba(39,174,96,.06);border:1px solid rgba(39,174,96,.2);border-radius:8px;padding:14px 16px;margin-bottom:24px;display:flex;gap:10px;align-items:center;">
+      <span style="font-size:20px;">🚚</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#27AE60;">التوصيل خلال ٢–٣ أيام</div>
+        <div style="font-size:12px;color:var(--text-3);">اطلبي قبل الساعة ٦م لتوصيل الغد • متوفر في جميع مدن المملكة</div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'details')">التفاصيل</button>
+      <button class="tab" onclick="switchTab(this,'shipping')">الشحن والإرجاع</button>
+      <button class="tab" onclick="switchTab(this,'reviews')">التقييمات (١٢٤)</button>
+    </div>
+
+    <div class="tab-content active" id="tab-details">
+      <table class="detail-table">
+        <tr><td>النوع</td><td>حرير طبيعي ١٠٠٪</td></tr>
+        <tr><td>المصدر</td><td>إيطاليا 🇮🇹</td></tr>
+        <tr><td>العرض</td><td>١٤٠ سم</td></tr>
+        <tr><td>الوزن</td><td>٨٠ جرام / متر مربع</td></tr>
+        <tr><td>الاستخدام</td><td>فساتين، عبايات، مناسبات</td></tr>
+        <tr><td>العناية</td><td>غسيل يدوي بماء بارد، تجفيف بالظل</td></tr>
+        <tr><td>الكود</td><td>BSF-SILK-ROYAL-001</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-shipping">
+      <div style="font-size:14px;color:var(--text-2);line-height:2;">
+        <p>• <strong>الشحن المجاني:</strong> للطلبات فوق ٣٠٠ ر.س</p>
+        <p>• <strong>شحن معياري:</strong> ٢٥ ر.س • يصل خلال ٢–٣ أيام</p>
+        <p>• <strong>الشحن السريع:</strong> ٥٠ ر.س • يصل خلال يوم عمل واحد</p>
+        <p>• <strong>الاستلام من الفرع:</strong> مجاناً</p>
+        <br>
+        <p><strong>سياسة الإرجاع:</strong></p>
+        <p>• يقبل الإرجاع خلال ٧ أيام من تاريخ الاستلام</p>
+        <p>• يجب أن يكون القماش سليمًا وغير مقطوع</p>
+        <p>• يُسترد المبلغ خلال ٣–٥ أيام عمل</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-reviews">
+      <div style="display:flex;gap:32px;margin-bottom:24px;">
+        <div style="text-align:center;">
+          <div style="font-family:var(--display);font-size:48px;font-weight:600;color:var(--text);line-height:1;">٤.٩</div>
+          <div style="color:#F59E0B;font-size:18px;margin:4px 0;">★★★★★</div>
+          <div style="font-size:12px;color:var(--text-3);">١٢٤ تقييم</div>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:12px;width:12px;color:var(--text-3);">٥</span><div style="flex:1;height:4px;background:var(--cream);border-radius:2px;overflow:hidden;"><div style="width:88%;height:100%;background:#F59E0B;"></div></div><span style="font-size:11px;color:var(--text-3);">٨٨٪</span></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:12px;width:12px;color:var(--text-3);">٤</span><div style="flex:1;height:4px;background:var(--cream);border-radius:2px;overflow:hidden;"><div style="width:9%;height:100%;background:#F59E0B;"></div></div><span style="font-size:11px;color:var(--text-3);">٩٪</span></div>
+          <div style="display:flex;gap:8px;align-items:center;"><span style="font-size:12px;width:12px;color:var(--text-3);">٣</span><div style="flex:1;height:4px;background:var(--cream);border-radius:2px;overflow:hidden;"><div style="width:3%;height:100%;background:#F59E0B;"></div></div><span style="font-size:11px;color:var(--text-3);">٣٪</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <span class="review-author">نورة الأحمدي</span>
+            <div style="color:#F59E0B;font-size:13px;margin-top:2px;">★★★★★</div>
+          </div>
+          <div class="review-date">١٨ مايو ٢٠٢٥</div>
+        </div>
+        <div class="review-text">جودة استثنائية! الحرير ناعم جدًا وبريقه رائع. صنعت منه فستان سهرة وتلقيت إطراءً كثيرًا. سأطلب منه مرة أخرى بالتأكيد.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <span class="review-author">هيا المطيري</span>
+            <div style="color:#F59E0B;font-size:13px;margin-top:2px;">★★★★★</div>
+          </div>
+          <div class="review-date">١٢ مايو ٢٠٢٥</div>
+        </div>
+        <div class="review-text">اللون أجمل مما في الصورة. الشحن وصل سريع والتغليف أنيق. ممتازة جدًا.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div class="related-section">
+  <div class="related-title">قد يعجبك أيضًا</div>
+  <div class="related-grid">
+    <div style="cursor:pointer;" onclick="window.location.href='product.html'">
+      <div style="aspect-ratio:3/4;border-radius:4px;background:linear-gradient(135deg,#4A0E0E,#C0392B);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:.4;overflow:hidden;position:relative;">🌹<div style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);animation:sh 3s infinite;"></div></div>
+      <div style="font-family:var(--display);font-size:15px;margin-bottom:3px;">Crimson Velvet</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">مخمل عنابي</div>
+      <div style="font-family:var(--display);color:var(--red);">٨٥ ر.س/م</div>
+    </div>
+    <div style="cursor:pointer;">
+      <div style="aspect-ratio:3/4;border-radius:4px;background:linear-gradient(135deg,#1A0A2E,#9B59B6);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:.4;"></div>
+      <div style="font-family:var(--display);font-size:15px;margin-bottom:3px;">Amethyst Velvet</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">مخمل بنفسجي</div>
+      <div style="font-family:var(--display);color:var(--red);">١١٠ ر.س/م</div>
+    </div>
+    <div style="cursor:pointer;">
+      <div style="aspect-ratio:3/4;border-radius:4px;background:linear-gradient(135deg,#0A2818,#27AE60);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:.4;"></div>
+      <div style="font-family:var(--display);font-size:15px;margin-bottom:3px;">Emerald Chiffon</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">شيفون زمردي</div>
+      <div style="font-family:var(--display);color:var(--red);">٦٥ ر.س/م</div>
+    </div>
+    <div style="cursor:pointer;">
+      <div style="aspect-ratio:3/4;border-radius:4px;background:linear-gradient(135deg,#2A1A0A,#D4A056);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:.4;"></div>
+      <div style="font-family:var(--display);font-size:15px;margin-bottom:3px;">Golden Satin</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">ساتان ذهبي</div>
+      <div style="font-family:var(--display);color:var(--red);">٩٥ ر.س/م</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRICE_PER_M = 120;
+let meters = 3;
+let wished = false;
+
+function updateMeters(n) {
+  meters = Math.max(2, Math.min(100, meters + n));
+  document.getElementById('meters').value = meters;
+  updateTotal();
+}
+
+function updateTotal() {
+  meters = Math.max(2, parseInt(document.getElementById('meters').value) || 2);
+  const total = meters * PRICE_PER_M;
+  document.getElementById('price-total').textContent = total.toLocaleString('ar-SA') + ' ر.س';
+}
+
+function selectColor(el, name) {
+  document.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('color-name').textContent = name;
+
+  // Update main image tint
+  const colors = {
+    'أزرق ملكي': 'linear-gradient(135deg,#1B2A4A,#2E4080,#4A6FA5)',
+    'أزرق سماوي': 'linear-gradient(135deg,#1A3A6A,#2E70C0,#5DADE2)',
+    'أزرق غامق': 'linear-gradient(135deg,#050810,#0A1020,#1B2A4A)',
+    'أزرق فاتح': 'linear-gradient(135deg,#1A3A5A,#3A80C0,#7ABCE0)',
+    'سيلفر أزرق': 'linear-gradient(135deg,#2A3A50,#5A80A0,#A9CCE3)',
+  };
+  document.getElementById('main-img').style.background = colors[name] || colors['أزرق ملكي'];
+}
+
+function switchImg(idx, el) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function toggleWish() {
+  wished = !wished;
+  const btn = document.getElementById('wish-btn');
+  btn.textContent = wished ? '♥' : '♡';
+  btn.classList.toggle('active', wished);
+}
+
+function addToCart() {
+  const btn = document.querySelector('.add-to-cart');
+  btn.textContent = '✓ تمت الإضافة للسلة';
+  btn.style.background = 'linear-gradient(135deg,#1A7A40,#27AE60)';
+  setTimeout(() => {
+    btn.innerHTML = '🛍️ أضيفي للسلة';
+    btn.style.background = '';
+  }, 2000);
+}
+</script>
+</body>
+</html>

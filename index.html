@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="بن صديق للأقمشة - أرقى أقمشة الفساتين في المملكة العربية السعودية | ينبع">
+<title>BIN SEDDIK FABRIC | بن صديق للأقمشة</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Almarai:wght@300;400;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+============================================ */
+:root {
+  --red-deep: #8B0000;
+  --red-primary: #C0392B;
+  --red-bright: #E74C3C;
+  --red-light: #FF6B6B;
+  --silver: #BDC3C7;
+  --silver-light: #D5D8DC;
+  --silver-dark: #808B96;
+  --metallic: #A8A9AD;
+  --white: #FDFCFB;
+  --cream: #F5F0EB;
+  --black: #0A0A0A;
+  --black-soft: #111111;
+  --dark: #1A1A1A;
+  --dark-card: #1E1E1E;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --border: rgba(192, 57, 43, 0.15);
+  --gradient-red: linear-gradient(135deg, #8B0000 0%, #C0392B 50%, #E74C3C 100%);
+  --gradient-silver: linear-gradient(135deg, #808B96 0%, #BDC3C7 50%, #D5D8DC 100%);
+  --gradient-dark: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+  --shadow-luxury: 0 25px 80px rgba(139, 0, 0, 0.2);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.12);
+  --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --font-arabic: 'Almarai', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Cormorant Garamond', serif;
+}
+
+[data-theme="dark"] {
+  --white: #0A0A0A;
+  --cream: #111111;
+  --black: #FDFCFB;
+  --text-primary: #F0EDEA;
+  --text-secondary: #BDC3C7;
+  --text-muted: #808B96;
+  --border: rgba(192, 57, 43, 0.25);
+  --dark-card: #161616;
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background: var(--white);
+  color: var(--text-primary);
+  direction: rtl;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gradient-red); border-radius: 2px; }
+
+/* ============================================
+   CURSOR
+============================================ */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--red-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+.cursor-follower {
+  position: fixed;
+  width: 30px; height: 30px;
+  border: 1px solid var(--red-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  opacity: 0.6;
+}
+
+/* ============================================
+   LOADER
+============================================ */
+/* ============ LOADER ============ */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0A0A0A;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+}
+/* background glow */
+#loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(139,0,0,0.18) 0%, transparent 65%);
+  opacity: 0;
+  animation: loaderGlow 0.8s 0.3s ease forwards;
+}
+@keyframes loaderGlow { to { opacity: 1; } }
+
+/* outer luxury rings */
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(192,57,43,0.08);
+  pointer-events: none;
+}
+.loader-ring-1 { width: 480px; height: 480px; opacity: 0; animation: loaderGlow 1.5s 0.2s forwards; }
+.loader-ring-2 { width: 520px; height: 520px; opacity: 0; animation: loaderGlow 1.5s 0.4s forwards; border-color: rgba(255,255,255,0.02); }
+.loader-ring-spin {
+  position: absolute;
+  width: 440px; height: 440px;
+  border-radius: 50%;
+  border: 1px dashed rgba(192,57,43,0.05);
+  opacity: 0;
+  animation: loaderGlow 2s 1.5s forwards, loaderRingSpin 25s 2s linear infinite;
+}
+@keyframes loaderRingSpin { to { transform: rotate(360deg); } }
+
+/* logo image */
+.loader-logo-img {
+  width: 220px;
+  height: 180px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.7);
+  filter: drop-shadow(0 0 30px rgba(192,57,43,0.5)) drop-shadow(0 0 60px rgba(192,57,43,0.2));
+  animation: logoZoomIn 1s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  position: relative;
+  z-index: 2;
+}
+@keyframes logoZoomIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* shimmer sweep over logo */
+.loader-logo-wrap {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 28px;
+}
+.loader-logo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  animation: logoShimmerSweep 0.8s 1.3s ease forwards;
+  border-radius: 8px;
+}
+@keyframes logoShimmerSweep {
+  0% { transform: translate(-100%,-100%); opacity: 1; }
+  100% { transform: translate(100%,100%); opacity: 0; }
+}
+
+/* scissors cut line */
+.loader-scissors {
+  position: absolute;
+  top: calc(50% - 40px);
+  left: 50%;
+  transform: translate(-200px, 0);
+  font-size: 28px;
+  opacity: 0;
+  z-index: 3;
+  animation: scissorsCross 0.7s 1.15s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+@keyframes scissorsCross {
+  0%  { opacity: 0; transform: translate(-200px, 0) rotate(0deg); }
+  20% { opacity: 1; }
+  80% { opacity: 0.8; }
+  100%{ opacity: 0; transform: translate(200px, 0) rotate(-10deg); }
+}
+
+/* sparks at cut point */
+.loader-spark {
+  position: absolute;
+  top: calc(50% - 40px);
+  left: 50%;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #E74C3C;
+  pointer-events: none;
+}
+.loader-spark:nth-child(1) { animation: lspark1 0.5s 1.35s ease forwards; }
+.loader-spark:nth-child(2) { animation: lspark2 0.6s 1.35s ease forwards; background:#BDC3C7; }
+.loader-spark:nth-child(3) { animation: lspark3 0.5s 1.38s ease forwards; }
+.loader-spark:nth-child(4) { animation: lspark4 0.55s 1.37s ease forwards; background:#fff; }
+.loader-spark:nth-child(5) { animation: lspark5 0.5s 1.40s ease forwards; background:#BDC3C7; }
+.loader-spark:nth-child(6) { animation: lspark6 0.6s 1.36s ease forwards; }
+@keyframes lspark1 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(-50px,-60px);} }
+@keyframes lspark2 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(55px,-55px);} }
+@keyframes lspark3 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(65px,20px);} }
+@keyframes lspark4 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(-60px,30px);} }
+@keyframes lspark5 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(30px,65px);} }
+@keyframes lspark6 { 0%{opacity:1;transform:translate(0,0);} 100%{opacity:0;transform:translate(-35px,-70px);} }
+
+/* cut ribbon flash */
+.loader-cut-flash {
+  position: absolute;
+  top: calc(50% - 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, rgba(192,57,43,0.9), transparent);
+  box-shadow: 0 0 12px rgba(192,57,43,0.8);
+  animation: cutFlash 0.3s 1.3s ease forwards;
+  z-index: 2;
+}
+@keyframes cutFlash {
+  0% { width: 0; opacity: 1; }
+  50% { width: 240px; opacity: 1; }
+  100% { width: 240px; opacity: 0; }
+}
+
+/* brand name */
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.5s forwards;
+  position: relative;
+  z-index: 2;
+}
+.loader-brand span {
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.loader-line {
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192,57,43,0.6), transparent);
+  margin: 14px 0;
+  position: relative;
+  z-index: 2;
+  animation: lineLoad 0.6s 1.7s ease forwards;
+}
+@keyframes lineLoad { to { width: 180px; } }
+
+.loader-text {
+  font-family: var(--font-arabic);
+  color: rgba(255,255,255,0.25);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.8s forwards;
+  position: relative;
+  z-index: 2;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================
+   NAVBAR
+============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 60px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s var(--transition);
+}
+nav.scrolled {
+  background: rgba(253, 252, 251, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+}
+[data-theme="dark"] nav.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+}
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  gap: 2px;
+}
+.nav-logo-en {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.nav-logo-ar {
+  font-family: var(--font-arabic);
+  font-size: 11px;
+  color: var(--silver-dark);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 13px;
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gradient-red);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--transition);
+}
+.nav-links a:hover { color: var(--red-primary); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color 0.3s ease;
+  font-size: 18px;
+}
+.nav-icon-btn:hover { color: var(--red-primary); }
+.cart-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  width: 16px; height: 16px;
+  background: var(--gradient-red);
+  color: white;
+  font-size: 9px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  font-family: var(--font-arabic);
+}
+.theme-toggle:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+}
+
+/* ============================================
+   HERO SECTION
+============================================ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,10,0.75) 0%, rgba(139,0,0,0.15) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  max-width: 800px;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(192, 57, 43, 0.15);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  border-radius: 30px;
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+.hero-tag-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--red-bright);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-tag span {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--silver-light);
+  text-transform: uppercase;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.0;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.hero-title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 28px;
+  direction: rtl;
+}
+.hero-title em {
+  font-style: italic;
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.9;
+  max-width: 480px;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--gradient-red);
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: all 0.3s var(--transition);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(192,57,43,0.4); }
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 36px;
+  background: transparent;
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 2px;
+  transition: all 0.3s var(--transition);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.hero-scroll span {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  writing-mode: initial;
+}
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Hero stats */
+.hero-stats {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+  z-index: 2;
+  display: flex;
+  gap: 48px;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.15em;
+  font-family: var(--font-arabic);
+}
+
+/* ============================================
+   MARQUEE
+============================================ */
+.marquee-section {
+  background: var(--gradient-red);
+  padding: 16px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+.marquee-track .dot {
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================================
+   SECTION COMMONS
+============================================ */
+section {
+  padding: 120px 60px;
+}
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-tag::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-red);
+}
+.section-tag span {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  font-family: var(--font-arabic);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.section-title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+.section-desc {
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  line-height: 2;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+/* ============================================
+   CATEGORIES SECTION
+============================================ */
+#categories {
+  background: var(--cream);
+}
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.category-card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 3/4;
+  background: var(--dark);
+}
+.category-card.large {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.category-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--transition);
+}
+.category-card:hover .category-card-bg {
+  transform: scale(1.06);
+}
+.cat-fabric-silk { background: linear-gradient(135deg, #2C1810 0%, #6B3A2A 40%, #C17F5A 100%); }
+.cat-fabric-velvet { background: linear-gradient(135deg, #1A0A2E 0%, #4A1460 50%, #8B4A9E 100%); }
+.cat-fabric-chiffon { background: linear-gradient(135deg, #0D1B2A 0%, #1B4F72 50%, #5DADE2 100%); }
+.cat-fabric-satin { background: linear-gradient(135deg, #1A1A0A 0%, #4D4A00 50%, #B8A900 100%); }
+.cat-fabric-crepe { background: linear-gradient(135deg, #0A1A0A 0%, #1E4D2E 50%, #52BE80 100%); }
+.cat-fabric-linen { background: linear-gradient(135deg, #1A1510 0%, #4A3728 50%, #A07850 100%); }
+
+/* Fabric texture overlay */
+.fabric-texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.03) 2px,
+    rgba(255,255,255,0.03) 4px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.03) 2px,
+    rgba(255,255,255,0.03) 4px
+  );
+}
+.category-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  z-index: 1;
+}
+.category-card-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 32px;
+  z-index: 2;
+  transform: translateY(12px);
+  transition: transform 0.4s var(--transition);
+}
+.category-card:hover .category-card-content {
+  transform: translateY(0);
+}
+.cat-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: white;
+  margin-bottom: 4px;
+  display: block;
+}
+.cat-name-ar {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  display: block;
+  margin-bottom: 12px;
+}
+.cat-count {
+  font-size: 12px;
+  color: var(--red-light);
+  letter-spacing: 0.15em;
+}
+.cat-arrow {
+  position: absolute;
+  top: 24px; left: 24px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s var(--transition);
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+}
+.category-card:hover .cat-arrow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================
+   FEATURED PRODUCTS
+============================================ */
+#featured {
+  background: var(--white);
+}
+.products-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--red-primary);
+  font-size: 13px;
+  font-family: var(--font-arabic);
+  letter-spacing: 0.05em;
+  transition: gap 0.3s ease;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: all 0.3s ease;
+}
+.view-all:hover {
+  border-bottom-color: var(--red-primary);
+  gap: 12px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.product-card {
+  cursor: pointer;
+  group: true;
+}
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--cream);
+  aspect-ratio: 3/4;
+  margin-bottom: 16px;
+}
+.product-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s var(--transition);
+}
+.product-card:hover .product-img-placeholder {
+  transform: scale(1.04);
+}
+
+/* Fabric swatches as product images */
+.fabric-preview-1 { background: linear-gradient(135deg, #1B2A4A 0%, #2E4080 50%, #4A6FA5 100%); }
+.fabric-preview-2 { background: linear-gradient(135deg, #4A0E0E 0%, #8B1A1A 50%, #C0392B 100%); }
+.fabric-preview-3 { background: linear-gradient(135deg, #0A2818 0%, #1A5C3A 50%, #27AE60 100%); }
+.fabric-preview-4 { background: linear-gradient(135deg, #2A1A0A 0%, #6B3A10 50%, #D4A056 100%); }
+.fabric-preview-5 { background: linear-gradient(135deg, #1A0A2E 0%, #5B2D8E 50%, #9B59B6 100%); }
+.fabric-preview-6 { background: linear-gradient(135deg, #0A1A2A 0%, #0E3D5C 50%, #1A7DB8 100%); }
+.fabric-preview-7 { background: linear-gradient(135deg, #2A2A2A 0%, #555 50%, #888 100%); }
+.fabric-preview-8 { background: linear-gradient(135deg, #2A1A1A 0%, #7B3030 50%, #E74C3C 100%); }
+
+.fabric-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.12) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+}
+.product-card:hover .fabric-shimmer { transform: translateX(100%); }
+
+.fabric-icon {
+  font-size: 48px;
+  opacity: 0.3;
+  position: absolute;
+}
+.product-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 12px;
+  background: var(--gradient-red);
+  color: white;
+  font-size: 10px;
+  font-family: var(--font-arabic);
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  z-index: 1;
+}
+.product-wish {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s var(--transition);
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.product-card:hover .product-wish {
+  opacity: 1;
+  transform: scale(1);
+}
+.product-wish.active { color: var(--red-primary); }
+.product-quick-add {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(10,10,10,0.85);
+  color: white;
+  padding: 14px;
+  text-align: center;
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transform: translateY(100%);
+  transition: transform 0.3s var(--transition);
+  cursor: pointer;
+  border: none;
+  backdrop-filter: blur(10px);
+}
+.product-card:hover .product-quick-add { transform: translateY(0); }
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.product-name-ar {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.product-pricing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.product-price {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--red-primary);
+}
+.product-price-old {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.product-price-unit {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-arabic);
+}
+.product-colors {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.color-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.color-dot:hover { transform: scale(1.3); }
+
+/* ============================================
+   3D FABRIC VISUALIZER
+============================================ */
+#fabric-visualizer {
+  background: var(--black-soft);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.visualizer-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(139,0,0,0.15) 0%, transparent 70%),
+              radial-gradient(ellipse at 70% 50%, rgba(129,129,141,0.08) 0%, transparent 70%);
+}
+.visualizer-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+.visualizer-left {
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.visualizer-left .section-tag::before { background: var(--gradient-silver); }
+.visualizer-left .section-tag span { color: var(--silver); }
+.visualizer-left .section-title { color: white; }
+.visualizer-left .section-title-ar { color: rgba(255,255,255,0.5); }
+.visualizer-left .section-desc { color: rgba(255,255,255,0.5); }
+
+.fabric-controls {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.control-group label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--silver-dark);
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-arabic);
+}
+.fabric-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fabric-type-btn {
+  padding: 8px 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.fabric-type-btn:hover,
+.fabric-type-btn.active {
+  background: var(--gradient-red);
+  border-color: transparent;
+  color: white;
+}
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.palette-color {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.palette-color:hover,
+.palette-color.selected {
+  border-color: white;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+}
+
+.visualizer-right {
+  position: relative;
+  overflow: hidden;
+}
+#fabric-canvas-3d {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.canvas-overlay-text {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  font-family: var(--font-arabic);
+  pointer-events: none;
+}
+
+/* Animation type selector */
+.anim-controls {
+  display: flex;
+  gap: 8px;
+}
+.anim-btn {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-arabic);
+  font-size: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.anim-btn.active {
+  background: rgba(192,57,43,0.3);
+  border-color: var(--red-primary);
+  color: white;
+}
+
+/* ============================================
+   ABOUT / BRAND STORY
+============================================ */
+#about {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-main-card {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #1A0A0A 0%, #6B0F0F 50%, #C0392B 100%);
+}
+.about-card-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%);
+}
+.about-floating-card {
+  position: absolute;
+  bottom: -20px;
+  left: -30px;
+  background: var(--white);
+  padding: 24px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-luxury);
+  min-width: 200px;
+}
+.about-floating-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.about-floating-label {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.about-badge {
+  position: absolute;
+  top: 30px;
+  left: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--gradient-red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 8px 30px rgba(192,57,43,0.4);
+}
+.about-badge-year {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.about-badge-text {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  opacity: 0.8;
+}
+.about-content { padding-right: 20px; }
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.about-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--white);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.about-feature:hover {
+  border-color: var(--red-primary);
+  box-shadow: 0 4px 20px rgba(192,57,43,0.1);
+  transform: translateY(-2px);
+}
+.feature-icon { font-size: 24px; }
+.feature-title {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.feature-desc {
+  font-family: var(--font-arabic);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ============================================
+   STATS BAR
+============================================ */
+#stats-bar {
+  background: var(--gradient-red);
+  padding: 60px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 300;
+  color: white;
+  line-height: 1;
+}
+.stat-unit {
+  font-size: 20px;
+  font-weight: 300;
+}
+.stat-label {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   NEW COLLECTION
+============================================ */
+#new-collection {
+  background: var(--white);
+}
+.collection-showcase {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2px;
+}
+.collection-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px 0 0 4px;
+  cursor: pointer;
+  min-height: 600px;
+  background: linear-gradient(135deg, #0D0D0D 0%, #3D0808 50%, #8B1A1A 100%);
+}
+.collection-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+}
+.collection-side-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 290px;
+}
+.collection-side-card:first-child {
+  border-radius: 0 4px 0 0;
+  background: linear-gradient(135deg, #0A1020 0%, #1B2D5E 50%, #2E4FA3 100%);
+}
+.collection-side-card:last-child {
+  border-radius: 0 0 4px 0;
+  background: linear-gradient(135deg, #0D0D08 0%, #3D3508 50%, #8B7A15 100%);
+}
+.collection-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%);
+  transition: background 0.4s ease;
+}
+.collection-hero-card:hover .collection-card-overlay,
+.collection-side-card:hover .collection-card-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%);
+}
+.collection-card-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 32px;
+  z-index: 1;
+}
+.col-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--red-light);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-arabic);
+}
+.col-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: white;
+  margin-bottom: 4px;
+}
+.col-side-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: white;
+  margin-bottom: 4px;
+}
+.col-sub {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+}
+.col-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 4px;
+  font-family: var(--font-arabic);
+  transition: all 0.3s ease;
+}
+.col-btn:hover { border-color: white; }
+
+/* ============================================
+   TESTIMONIALS
+============================================ */
+#testimonials {
+  background: var(--cream);
+  text-align: center;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+  text-align: right;
+}
+.testimonial-card {
+  background: var(--white);
+  padding: 36px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s ease;
+}
+.testimonial-card:hover {
+  border-color: var(--red-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--red-primary);
+  opacity: 0.15;
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  line-height: 1;
+}
+.testimonial-text {
+  font-family: var(--font-arabic);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  position: relative;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.avatar-1 { background: linear-gradient(135deg, #C0392B, #8B0000); }
+.avatar-2 { background: linear-gradient(135deg, #808B96, #BDC3C7); }
+.avatar-3 { background: linear-gradient(135deg, #4A1460, #9B59B6); }
+.author-name {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.author-city {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-arabic);
+}
+.rating { color: #FFD700; font-size: 12px; }
+
+/* ============================================
+   BRANCHES
+============================================ */
+#branches {
+  background: var(--black-soft);
+  padding: 120px 60px;
+}
+#branches .section-title { color: white; }
+#branches .section-title-ar { color: rgba(255,255,255,0.5); }
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.branch-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 36px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.branch-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 3px;
+  height: 0;
+  background: var(--gradient-red);
+  transition: height 0.4s var(--transition);
+}
+.branch-card:hover::before { height: 100%; }
+.branch-card:hover {
+  border-color: rgba(192,57,43,0.3);
+  background: rgba(192,57,43,0.06);
+  transform: translateY(-2px);
+}
+.branch-city {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: white;
+  margin-bottom: 4px;
+}
+.branch-city-ar {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--red-light);
+  margin-bottom: 16px;
+}
+.branch-address {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.branch-hours {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  font-family: var(--font-arabic);
+}
+.branch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.branch-status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #27AE60;
+  animation: pulse 2s infinite;
+}
+.branch-status span {
+  font-size: 11px;
+  color: #27AE60;
+  font-family: var(--font-arabic);
+}
+
+/* ============================================
+   AI ASSISTANT
+============================================ */
+.ai-assistant-widget {
+  position: fixed;
+  bottom: 100px;
+  left: 24px;
+  z-index: 500;
+}
+.ai-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-red);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 8px 30px rgba(192,57,43,0.4);
+  transition: all 0.3s ease;
+  position: relative;
+}
+.ai-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(192,57,43,0.3);
+  animation: ringPulse 2s infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0; }
+}
+.ai-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(192,57,43,0.5); }
+.ai-panel {
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  width: 320px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: none;
+  border: 1px solid var(--border);
+}
+.ai-panel.open { display: block; }
+.ai-panel-header {
+  background: var(--gradient-red);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ai-panel-header h3 {
+  color: white;
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+}
+.ai-panel-header p {
+  color: rgba(255,255,255,0.7);
+  font-size: 11px;
+  font-family: var(--font-arabic);
+}
+.ai-panel-body {
+  padding: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.ai-message {
+  background: var(--cream);
+  border-radius: 8px 8px 8px 0;
+  padding: 12px 16px;
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.7;
+  direction: rtl;
+}
+.ai-panel-input {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+.ai-panel-input input {
+  flex: 1;
+  padding: 10px 16px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  direction: rtl;
+}
+.ai-panel-input button {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--gradient-red);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   CART SIDEBAR
+============================================ */
+.cart-sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 400px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 2000;
+  box-shadow: 20px 0 60px rgba(0,0,0,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.4s var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.cart-sidebar.open { transform: translateX(0); }
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(4px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-header {
+  padding: 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cart-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+.cart-close {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+.cart-close:hover { border-color: var(--red-primary); color: var(--red-primary); }
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.cart-item-img {
+  width: 80px; height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cart-item-name {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.cart-item-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-arabic);
+}
+.cart-item-price {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--red-primary);
+  font-weight: 600;
+}
+.cart-footer {
+  padding: 24px 32px;
+  border-top: 1px solid var(--border);
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.cart-total-label {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.cart-total-price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   NEWSLETTER
+============================================ */
+#newsletter {
+  background: var(--cream);
+  text-align: center;
+  padding: 100px 60px;
+}
+.newsletter-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.newsletter-inner .section-tag {
+  justify-content: center;
+}
+.newsletter-inner .section-tag::before {
+  display: none;
+}
+.newsletter-inner .section-tag::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-red);
+}
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  margin-top: 36px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+.newsletter-input {
+  flex: 1;
+  padding: 18px 24px;
+  border: 1px solid var(--border);
+  border-left: none;
+  background: var(--white);
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  direction: rtl;
+}
+.newsletter-input::placeholder { color: var(--text-muted); }
+.newsletter-btn {
+  padding: 18px 32px;
+  background: var(--gradient-red);
+  border: none;
+  color: white;
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.newsletter-btn:hover { opacity: 0.9; }
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: var(--black-soft);
+  padding: 80px 60px 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand .nav-logo-en {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 6px;
+}
+.footer-brand .nav-logo-ar {
+  margin-bottom: 20px;
+  display: block;
+}
+.footer-desc {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+.social-btn {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.social-btn:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+  background: rgba(192,57,43,0.1);
+}
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  text-decoration: none;
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.3s ease;
+}
+.footer-links a:hover { color: var(--red-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-family: var(--font-arabic);
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+}
+.footer-payments {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.payment-icon {
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  font-family: var(--font-arabic);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+@media (max-width: 1200px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero-content { padding: 0 24px; }
+  .hero-stats { display: none; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .category-card.large { grid-row: auto; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+  .visualizer-container { grid-template-columns: 1fr; }
+  .collection-showcase { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .branches-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  #fabric-canvas-3d { height: 400px; }
+}
+
+@media (max-width: 600px) {
+  .categories-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .branches-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-features { grid-template-columns: 1fr; }
+  .cart-sidebar { width: 100%; }
+  #stats-bar { padding: 40px 24px; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-input { border-left: 1px solid var(--border); border-top: none; }
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-ring loader-ring-1"></div>
+  <div class="loader-ring loader-ring-2"></div>
+  <div class="loader-ring-spin"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-spark"></div>
+  <div class="loader-scissors">✂</div>
+  <div class="loader-cut-flash"></div>
+  <div class="loader-logo-wrap">
+    <img src="logo.jpeg" alt="BIN SEDDIK FABRIC" class="loader-logo-img" onerror="this.style.display='none'">
+  </div>
+  <div class="loader-brand">BIN <span>SEDDIK</span> FABRIC</div>
+  <div class="loader-line"></div>
+  <div class="loader-text">Premium Quality • ينبع، السعودية</div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">سلة التسوق</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-item">
+      <div class="cart-item-img fabric-preview-2" style="border-radius:4px;"></div>
+      <div>
+        <div class="cart-item-name">قماش حرير ملكي</div>
+        <div class="cart-item-meta">اللون: عنابي • 3 أمتار</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+          <button onclick="this.parentElement.previousElementSibling.previousElementSibling.previousElementSibling.textContent=Math.max(1,parseInt(this.parentElement.children[1].textContent)-1)" style="background:var(--cream);border:1px solid var(--border);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;">−</button>
+          <span style="font-size:13px;font-family:var(--font-arabic);">1</span>
+          <button onclick="this.parentElement.previousElementSibling.textContent=parseInt(this.parentElement.previousElementSibling.textContent)+1" style="background:var(--cream);border:1px solid var(--border);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">٨٥ ر.س</div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-img fabric-preview-5" style="border-radius:4px;"></div>
+      <div>
+        <div class="cart-item-name">مخمل فاخر</div>
+        <div class="cart-item-meta">اللون: بنفسجي • 2 متر</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+          <button style="background:var(--cream);border:1px solid var(--border);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;">−</button>
+          <span style="font-size:13px;font-family:var(--font-arabic);">2</span>
+          <button style="background:var(--cream);border:1px solid var(--border);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">١٢٠ ر.س</div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">الإجمالي</span>
+      <span class="cart-total-price">٢٠٥ ر.س</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:16px;flex-wrap:wrap;">
+      <span class="payment-icon">mada</span>
+      <span class="payment-icon">Apple Pay</span>
+      <span class="payment-icon">Tabby</span>
+      <span class="payment-icon">Tamara</span>
+    </div>
+    <a href="pages/checkout.html" class="btn-primary" style="width:100%;justify-content:center;">إتمام الطلب ←</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" style="flex-direction:row;align-items:center;gap:10px;">
+    <img src="logo.jpeg" alt="BS" style="width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(192,57,43,0.4));">
+    <div>
+      <span class="nav-logo-en">BIN SEDDIK</span>
+      <span class="nav-logo-ar">بن صديق للأقمشة • ينبع</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="pages/shop.html">الأقمشة</a></li>
+    <li><a href="#featured">المنتجات</a></li>
+    <li><a href="#new-collection">الكولكشن</a></li>
+    <li><a href="#fabric-visualizer">تصميم فستانك</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="pages/branches.html">فروعنا</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 داكن</button>
+    <button class="nav-icon-btn" title="بحث" onclick="alert('نافذة البحث الذكي')">🔍</button>
+    <button class="nav-icon-btn" title="المفضلة">♡</button>
+    <button class="nav-icon-btn" title="السلة" onclick="openCart()">
+      🛍️
+      <span class="cart-badge">2</span>
+    </button>
+    <a href="pages/auth.html" class="nav-icon-btn" title="حسابي">👤</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span>New Collection 2025 • كولكشن رمضان</span>
+    </div>
+    <h1 class="hero-title">
+      The Art of<br>
+      <em>Luxury Fabric</em>
+    </h1>
+    <div class="hero-title-ar">فن الأقمشة الفاخرة</div>
+    <p class="hero-desc">
+      أرقى تشكيلة من الأقمشة المستوردة والمحلية للفساتين والعبايات الفاخرة.
+      نوصل إلى جميع أنحاء المملكة العربية السعودية مع ضمان الجودة.
+    </p>
+    <div class="hero-cta">
+      <a href="#featured" class="btn-primary">تسوقي الآن ←</a>
+      <a href="#fabric-visualizer" class="btn-outline">✨ جربي فستانك الآن</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">+500</div>
+      <div class="hero-stat-label">نوع قماش</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">15+</div>
+      <div class="hero-stat-label">سنة خبرة</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">50K+</div>
+      <div class="hero-stat-label">عميلة سعيدة</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee-track">
+    <span>حرير طبيعي</span><span class="dot">✦</span>
+    <span>مخمل فاخر</span><span class="dot">✦</span>
+    <span>شيفون إيطالي</span><span class="dot">✦</span>
+    <span>ساتان ملكي</span><span class="dot">✦</span>
+    <span>دانتيل فرنسي</span><span class="dot">✦</span>
+    <span>كريب تركي</span><span class="dot">✦</span>
+    <span>Natural Silk</span><span class="dot">✦</span>
+    <span>Royal Velvet</span><span class="dot">✦</span>
+    <span>Italian Chiffon</span><span class="dot">✦</span>
+    <span>حرير طبيعي</span><span class="dot">✦</span>
+    <span>مخمل فاخر</span><span class="dot">✦</span>
+    <span>شيفون إيطالي</span><span class="dot">✦</span>
+    <span>ساتان ملكي</span><span class="dot">✦</span>
+    <span>دانتيل فرنسي</span><span class="dot">✦</span>
+    <span>كريب تركي</span><span class="dot">✦</span>
+    <span>Natural Silk</span><span class="dot">✦</span>
+    <span>Royal Velvet</span><span class="dot">✦</span>
+    <span>Italian Chiffon</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-tag"><span>تصفحي التشكيلة</span></div>
+  <h2 class="section-title">Fabric <em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Categories</em></h2>
+  <div class="section-title-ar">أصناف الأقمشة</div>
+  <p class="section-desc">اكتشفي أرقى تشكيلة من الأقمشة المختارة بعناية من أفضل دور الأقمشة العالمية.</p>
+
+  <div class="categories-grid">
+    <div class="category-card large reveal">
+      <div class="category-card-bg cat-fabric-silk"></div>
+      <div class="fabric-texture"></div>
+      <div class="category-card-overlay"></div>
+      <a href="#" class="cat-arrow">→</a>
+      <div class="category-card-content">
+        <span class="cat-name">Natural Silk</span>
+        <span class="cat-name-ar">الحرير الطبيعي</span>
+        <span class="cat-count">٨٥ تصميم متاح</span>
+      </div>
+    </div>
+
+    <div class="category-card reveal" style="transition-delay:0.1s">
+      <div class="category-card-bg cat-fabric-velvet"></div>
+      <div class="fabric-texture"></div>
+      <div class="category-card-overlay"></div>
+      <a href="#" class="cat-arrow">→</a>
+      <div class="category-card-content">
+        <span class="cat-name">Royal Velvet</span>
+        <span class="cat-name-ar">المخمل الملكي</span>
+        <span class="cat-count">٦٢ تصميم متاح</span>
+      </div>
+    </div>
+
+    <div class="category-card reveal" style="transition-delay:0.15s">
+      <div class="category-card-bg cat-fabric-chiffon"></div>
+      <div class="fabric-texture"></div>
+      <div class="category-card-overlay"></div>
+      <a href="#" class="cat-arrow">→</a>
+      <div class="category-card-content">
+        <span class="cat-name">Italian Chiffon</span>
+        <span class="cat-name-ar">الشيفون الإيطالي</span>
+        <span class="cat-count">٩٤ تصميم متاح</span>
+      </div>
+    </div>
+
+    <div class="category-card reveal" style="transition-delay:0.2s">
+      <div class="category-card-bg cat-fabric-satin"></div>
+      <div class="fabric-texture"></div>
+      <div class="category-card-overlay"></div>
+      <a href="#" class="cat-arrow">→</a>
+      <div class="category-card-content">
+        <span class="cat-name">Satin & Duchess</span>
+        <span class="cat-name-ar">الساتان والدوقية</span>
+        <span class="cat-count">٧١ تصميم متاح</span>
+      </div>
+    </div>
+
+    <div class="category-card reveal" style="transition-delay:0.25s">
+      <div class="category-card-bg cat-fabric-crepe"></div>
+      <div class="fabric-texture"></div>
+      <div class="category-card-overlay"></div>
+      <a href="#" class="cat-arrow">→</a>
+      <div class="category-card-content">
+        <span class="cat-name">Luxury Crepe</span>
+        <span class="cat-name-ar">الكريب الفاخر</span>
+        <span class="cat-count">٥٨ تصميم متاح</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="featured">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag"><span>الأكثر مبيعًا</span></div>
+      <h2 class="section-title">Featured <em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Fabrics</em></h2>
+      <div class="section-title-ar">أبرز منتجاتنا</div>
+    </div>
+    <a href="#" class="view-all">عرض الكل ←</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-1">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">🌊</span>
+        </div>
+        <div class="product-badge">جديد</div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('حرير ملكي أزرق')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Royal Blue Silk</div>
+      <div class="product-name-ar">حرير أزرق ملكي</div>
+      <div class="product-pricing">
+        <span class="product-price">١٢٠ <span class="product-price-unit">ر.س/م</span></span>
+        <span class="product-price-old">١٥٠ ر.س</span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#1B3A6B;" title="أزرق ملكي"></div>
+        <div class="color-dot" style="background:#2E4FA3;" title="أزرق سماوي"></div>
+        <div class="color-dot" style="background:#0A1020;" title="أزرق غامق"></div>
+        <div class="color-dot" style="background:#5DADE2;" title="أزرق فاتح"></div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card reveal" style="transition-delay:0.1s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-2">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">🌹</span>
+        </div>
+        <div class="product-badge" style="background:linear-gradient(135deg,#27AE60,#1E8449);">نجمة المبيعات</div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('مخمل عنابي')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Crimson Velvet</div>
+      <div class="product-name-ar">مخمل عنابي</div>
+      <div class="product-pricing">
+        <span class="product-price">٨٥ <span class="product-price-unit">ر.س/م</span></span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#8B1A1A;"></div>
+        <div class="color-dot" style="background:#C0392B;"></div>
+        <div class="color-dot" style="background:#E74C3C;"></div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card reveal" style="transition-delay:0.15s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-3">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">🌿</span>
+        </div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('شيفون أخضر')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Emerald Chiffon</div>
+      <div class="product-name-ar">شيفون زمردي</div>
+      <div class="product-pricing">
+        <span class="product-price">٦٥ <span class="product-price-unit">ر.س/م</span></span>
+        <span class="product-price-old">٨٠ ر.س</span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#1A5C3A;"></div>
+        <div class="color-dot" style="background:#27AE60;"></div>
+        <div class="color-dot" style="background:#52BE80;"></div>
+        <div class="color-dot" style="background:#A9DFBF;"></div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card reveal" style="transition-delay:0.2s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-4">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">✨</span>
+        </div>
+        <div class="product-badge">محدود</div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('ساتان ذهبي')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Golden Satin</div>
+      <div class="product-name-ar">ساتان ذهبي</div>
+      <div class="product-pricing">
+        <span class="product-price">٩٥ <span class="product-price-unit">ر.س/م</span></span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#B8860B;"></div>
+        <div class="color-dot" style="background:#D4A056;"></div>
+        <div class="color-dot" style="background:#F0D090;"></div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card reveal" style="transition-delay:0.05s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-5">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">💜</span>
+        </div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('مخمل بنفسجي')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Amethyst Velvet</div>
+      <div class="product-name-ar">مخمل أمثيست</div>
+      <div class="product-pricing">
+        <span class="product-price">١١٠ <span class="product-price-unit">ر.س/م</span></span>
+        <span class="product-price-old">١٣٥ ر.س</span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#4A1460;"></div>
+        <div class="color-dot" style="background:#8B4A9E;"></div>
+        <div class="color-dot" style="background:#D7BDE2;"></div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card reveal" style="transition-delay:0.1s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-6">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">🔷</span>
+        </div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('كريب أزرق')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Sapphire Crepe</div>
+      <div class="product-name-ar">كريب ياقوتي</div>
+      <div class="product-pricing">
+        <span class="product-price">٧٥ <span class="product-price-unit">ر.س/م</span></span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#0E3D5C;"></div>
+        <div class="color-dot" style="background:#1A7DB8;"></div>
+        <div class="color-dot" style="background:#5DADE2;"></div>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product-card reveal" style="transition-delay:0.15s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-7">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">🤍</span>
+        </div>
+        <div class="product-badge">الأكثر طلبًا</div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('دانتيل أبيض')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">French Lace</div>
+      <div class="product-name-ar">دانتيل فرنسي</div>
+      <div class="product-pricing">
+        <span class="product-price">١٨٠ <span class="product-price-unit">ر.س/م</span></span>
+        <span class="product-price-old">٢٢٠ ر.س</span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#F5F0EB;border-color:#ccc;"></div>
+        <div class="color-dot" style="background:#E8D5B7;"></div>
+        <div class="color-dot" style="background:#333;"></div>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product-card reveal" style="transition-delay:0.2s">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder fabric-preview-8">
+          <div class="fabric-shimmer"></div>
+          <span class="fabric-icon">❤️</span>
+        </div>
+        <button class="product-wish" onclick="toggleWish(this)">♡</button>
+        <button class="product-quick-add" onclick="addToCart('حرير أحمر')">+ أضيفي للسلة</button>
+      </div>
+      <div class="product-name">Scarlet Silk</div>
+      <div class="product-name-ar">حرير قرمزي</div>
+      <div class="product-pricing">
+        <span class="product-price">١٤٠ <span class="product-price-unit">ر.س/م</span></span>
+      </div>
+      <div class="product-colors">
+        <div class="color-dot" style="background:#8B1A1A;"></div>
+        <div class="color-dot" style="background:#C0392B;"></div>
+        <div class="color-dot" style="background:#FF6B6B;"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 3D FABRIC VISUALIZER -->
+<section id="fabric-visualizer">
+  <div class="visualizer-bg"></div>
+  <div class="visualizer-container">
+    <div class="visualizer-left reveal-left">
+      <div class="section-tag"><span>تجربة فريدة</span></div>
+      <h2 class="section-title" style="color:white;">Design Your <em style="font-style:italic;background:var(--gradient-silver);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Dress</em></h2>
+      <div class="section-title-ar" style="color:rgba(255,255,255,0.5);">صمّمي فستانك الآن</div>
+      <p class="section-desc" style="color:rgba(255,255,255,0.5);">
+        اختاري نوع القماش واللون وشاهدي كيف يبدو فستانك الأحلام بتقنية ثلاثية الأبعاد في الوقت الفعلي.
+      </p>
+
+      <div class="fabric-controls">
+        <div class="control-group">
+          <label>نوع القماش</label>
+          <div class="fabric-types">
+            <button class="fabric-type-btn active" onclick="selectFabric(this,'silk')">حرير</button>
+            <button class="fabric-type-btn" onclick="selectFabric(this,'velvet')">مخمل</button>
+            <button class="fabric-type-btn" onclick="selectFabric(this,'chiffon')">شيفون</button>
+            <button class="fabric-type-btn" onclick="selectFabric(this,'satin')">ساتان</button>
+            <button class="fabric-type-btn" onclick="selectFabric(this,'crepe')">كريب</button>
+            <button class="fabric-type-btn" onclick="selectFabric(this,'lace')">دانتيل</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>اللون</label>
+          <div class="color-palette">
+            <div class="palette-color selected" style="background:#C0392B;" onclick="selectColor(this,'#C0392B')" title="عنابي"></div>
+            <div class="palette-color" style="background:#1B3A6B;" onclick="selectColor(this,'#1B3A6B')" title="أزرق ملكي"></div>
+            <div class="palette-color" style="background:#1A5C3A;" onclick="selectColor(this,'#1A5C3A')" title="أخضر زمردي"></div>
+            <div class="palette-color" style="background:#4A1460;" onclick="selectColor(this,'#4A1460')" title="بنفسجي"></div>
+            <div class="palette-color" style="background:#B8860B;" onclick="selectColor(this,'#B8860B')" title="ذهبي"></div>
+            <div class="palette-color" style="background:#0D0D0D;" onclick="selectColor(this,'#0D0D0D')" title="أسود"></div>
+            <div class="palette-color" style="background:#F5F0EB;border:2px solid #ccc;" onclick="selectColor(this,'#F5F0EB')" title="أبيض عاجي"></div>
+            <div class="palette-color" style="background:#C5A3D4;" onclick="selectColor(this,'#C5A3D4')" title="ليلكي"></div>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>حركة القماش</label>
+          <div class="anim-controls">
+            <button class="anim-btn active" onclick="setAnimation(this,'wave')">تموج</button>
+            <button class="anim-btn" onclick="setAnimation(this,'flow')">سيلان</button>
+            <button class="anim-btn" onclick="setAnimation(this,'static')">ثابت</button>
+          </div>
+        </div>
+        <a href="#" class="btn-primary" style="justify-content:center;">
+          🛍️ أضيفي هذا القماش للسلة
+        </a>
+      </div>
+    </div>
+
+    <div class="visualizer-right">
+      <canvas id="fabric-canvas-3d"></canvas>
+      <div class="canvas-overlay-text">اسحبي للتدوير • Drag to rotate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-main-card">
+        <div class="about-card-pattern"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+          <div style="font-family:var(--font-display);font-size:80px;color:rgba(255,255,255,0.08);letter-spacing:0.3em;text-align:center;padding:20px;">FABRIC<br>HOUSE</div>
+          <div style="width:80px;height:1px;background:var(--gradient-red);opacity:0.5;"></div>
+          <div style="font-family:var(--font-arabic);font-size:18px;color:rgba(255,255,255,0.3);">بيت الأقمشة الفاخرة</div>
+        </div>
+      </div>
+      <div class="about-floating-card">
+        <div class="about-floating-num">15+</div>
+        <div class="about-floating-label">سنة في خدمتكم</div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-year">⭐</div>
+        <div class="about-badge-text">تميز</div>
+      </div>
+    </div>
+
+    <div class="about-content reveal-right">
+      <div class="section-tag"><span>قصتنا</span></div>
+      <h2 class="section-title">Where Quality<br><em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Meets Elegance</em></h2>
+      <div class="section-title-ar">حيث الجودة تلتقي بالأناقة</div>
+      <p class="section-desc">
+        منذ عام ٢٠١٠، نحرص على تقديم أفضل وأرقى أنواع الأقمشة للمرأة السعودية.
+        تأسست بن صديق للأقمشة في ينبع برؤية واحدة: أن تُلبس كل امرأة فستان أحلامها.
+        نختار كل قطعة بعناية فائقة من أفضل المصانع الإيطالية والفرنسية والتركية.
+      </p>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <span class="feature-icon">✈️</span>
+          <span class="feature-title">مستوردة مباشرة</span>
+          <span class="feature-desc">نستورد من أفضل دور الأقمشة في إيطاليا وفرنسا وتركيا</span>
+        </div>
+        <div class="about-feature">
+          <span class="feature-icon">🏆</span>
+          <span class="feature-title">جودة مضمونة</span>
+          <span class="feature-desc">كل قطعة تمر بفحص دقيق لضمان أعلى معايير الجودة</span>
+        </div>
+        <div class="about-feature">
+          <span class="feature-icon">🚚</span>
+          <span class="feature-title">توصيل للمملكة</span>
+          <span class="feature-desc">نوصل لجميع مناطق المملكة خلال ٢-٣ أيام عمل</span>
+        </div>
+        <div class="about-feature">
+          <span class="feature-icon">💎</span>
+          <span class="feature-title">تشكيلة حصرية</span>
+          <span class="feature-desc">أقمشة لا تجدينها إلا عندنا، تصاميم فريدة ومميزة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="500">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">نوع قماش متاح</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-num"><span class="counter" data-target="50">0</span><span class="stat-unit">K+</span></div>
+      <div class="stat-label">عميلة سعيدة</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-num"><span class="counter" data-target="15">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">سنة خبرة</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-num"><span class="counter" data-target="6">0</span><span class="stat-unit"></span></div>
+      <div class="stat-label">فروع في المملكة</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW COLLECTION -->
+<section id="new-collection">
+  <div class="section-tag"><span>وصل حديثًا</span></div>
+  <h2 class="section-title">New <em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Collection</em></h2>
+  <div class="section-title-ar">الكولكشن الجديد</div>
+
+  <div class="collection-showcase reveal">
+    <div class="collection-hero-card">
+      <div class="collection-card-overlay"></div>
+      <div class="collection-card-info">
+        <span class="col-tag">★ كولكشن رمضان ٢٠٢٥</span>
+        <div class="col-name">Ramadan Nights</div>
+        <div class="col-sub">ليالي رمضان • تشكيلة حصرية</div>
+        <a href="#" class="col-btn">تسوقي الآن →</a>
+      </div>
+    </div>
+    <div class="collection-side">
+      <div class="collection-side-card">
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-info">
+          <span class="col-tag">جديد</span>
+          <div class="col-side-name">Sapphire Dream</div>
+          <div class="col-sub" style="font-size:12px;">أحلام الياقوت</div>
+          <a href="#" class="col-btn" style="font-size:11px;">اكتشفي →</a>
+        </div>
+      </div>
+      <div class="collection-side-card">
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-info">
+          <span class="col-tag">محدود</span>
+          <div class="col-side-name">Golden Eve</div>
+          <div class="col-sub" style="font-size:12px;">ليلة ذهبية</div>
+          <a href="#" class="col-btn" style="font-size:11px;">اكتشفي →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag" style="justify-content:center;"><span>آراء عميلاتنا</span></div>
+  <h2 class="section-title">What Our <em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Clients Say</em></h2>
+  <div class="section-title-ar">ماذا تقول عميلاتنا</div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">جودة القماش استثنائية، حرير طبيعي بمستوى عالمي. طلبت من الرياض ووصل خلال يومين بحالة مثالية. سأكون زبونة دائمة!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-1">👑</div>
+        <div>
+          <div class="author-name">نورة الأحمدي</div>
+          <div class="author-city">الرياض</div>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.15s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">تجربة التصميم ثلاثية الأبعاد رائعة جدًا، شفت شكل فستاني قبل ما أشتري القماش. فكرة مبتكرة وذكية جدًا.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-2">🌸</div>
+        <div>
+          <div class="author-name">سارة المطيري</div>
+          <div class="author-city">جدة</div>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.3s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">أفضل متجر أقمشة في ينبع بلا منافس. المخمل الملكي الذي اشتريته كان بجودة لم أجدها في أي مكان آخر بنفس السعر.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar avatar-3">💜</div>
+        <div>
+          <div class="author-name">منيرة العتيبي</div>
+          <div class="author-city">ينبع</div>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches">
+  <div class="section-tag"><span>فروعنا</span></div>
+  <h2 class="section-title" style="color:white;">Our <em style="font-style:italic;background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Branches</em></h2>
+  <div class="section-title-ar" style="color:rgba(255,255,255,0.5);">فروعنا في المملكة</div>
+
+  <div class="branches-grid">
+    <div class="branch-card reveal">
+      <div class="branch-city">Yanbu</div>
+      <div class="branch-city-ar">ينبع • الفرع الرئيسي</div>
+      <div class="branch-address">طريق الملك عبدالعزيز، شارع التجارة<br>بجوار مجمع البحر</div>
+      <div class="branch-hours">السبت – الخميس: ٩ص – ١١م<br>الجمعة: ٤م – ١١م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+    <div class="branch-card reveal" style="transition-delay:0.1s">
+      <div class="branch-city">Riyadh</div>
+      <div class="branch-city-ar">الرياض</div>
+      <div class="branch-address">طريق الملك فهد، حي العليا<br>مقابل البرج التجاري</div>
+      <div class="branch-hours">يوميًا: ١٠ص – ١٢م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+    <div class="branch-card reveal" style="transition-delay:0.2s">
+      <div class="branch-city">Jeddah</div>
+      <div class="branch-city-ar">جدة</div>
+      <div class="branch-address">شارع التحلية، حي الروضة<br>بالقرب من فندق هيلتون</div>
+      <div class="branch-hours">السبت – الخميس: ٩ص – ١١م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+    <div class="branch-card reveal">
+      <div class="branch-city">Madinah</div>
+      <div class="branch-city-ar">المدينة المنورة</div>
+      <div class="branch-address">طريق الملك عبدالله، منطقة العزيزية<br>مول السلام</div>
+      <div class="branch-hours">يوميًا: ٩ص – ١١م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+    <div class="branch-card reveal" style="transition-delay:0.1s">
+      <div class="branch-city">Dammam</div>
+      <div class="branch-city-ar">الدمام</div>
+      <div class="branch-address">طريق الأمير محمد، حي النزهة<br>بالقرب من مجمع الراشد</div>
+      <div class="branch-hours">السبت – الخميس: ١٠ص – ١٢م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+    <div class="branch-card reveal" style="transition-delay:0.2s">
+      <div class="branch-city">Taif</div>
+      <div class="branch-city-ar">الطائف</div>
+      <div class="branch-address">حي السلامة، شارع الملك فيصل<br>قرب سوق العروبة</div>
+      <div class="branch-hours">يوميًا: ٩ص – ١١م</div>
+      <div class="branch-status">
+        <div class="branch-status-dot"></div>
+        <span>مفتوح الآن</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-tag" style="justify-content:center;margin-bottom:16px;">
+      <span>اشتركي في النشرة</span>
+    </div>
+    <h2 class="section-title" style="font-size:36px;">Stay in the Loop</h2>
+    <div class="section-title-ar">كوني أول من يعلم</div>
+    <p class="section-desc" style="margin:0 auto;text-align:center;">
+      اشتركي في نشرتنا الإخبارية وكوني أول من تعلم عن الكولكشنات الجديدة والعروض الحصرية.
+    </p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="بريدك الإلكتروني...">
+      <button class="newsletter-btn">اشتركي الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <img src="logo.jpeg" alt="BIN SEDDIK" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(192,57,43,0.5));">
+        <div>
+          <span class="nav-logo-en" style="display:block;margin-bottom:3px;">BIN SEDDIK FABRIC</span>
+          <span class="nav-logo-ar" style="display:block;">بن صديق للأقمشة • ينبع، المملكة العربية السعودية</span>
+        </div>
+      </div>
+      <p class="footer-desc">بيت الأقمشة الفاخرة في المملكة العربية السعودية منذ ٢٠١٠. نقدم أرقى تشكيلات الأقمشة المستوردة للفساتين والعبايات الفاخرة.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">💼</a>
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="pages/shop.html">الحرير الطبيعي</a></li>
+        <li><a href="pages/shop.html">المخمل الملكي</a></li>
+        <li><a href="pages/shop.html">الشيفون الإيطالي</a></li>
+        <li><a href="pages/shop.html">الساتان والدوقية</a></li>
+        <li><a href="pages/shop.html">الكريب الفاخر</a></li>
+        <li><a href="pages/shop.html">العروض والتخفيضات</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="pages/branches.html">فروعنا</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">المدونة</a></li>
+        <li><a href="#">الوظائف</a></li>
+        <li><a href="dashboard.html">لوحة التحكم</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">سياسة الإرجاع</a></li>
+        <li><a href="#">الشحن والتوصيل</a></li>
+        <li><a href="#">دليل المقاسات</a></li>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="pages/orders.html">تتبع الطلب</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© ٢٠٢٥ بن صديق للأقمشة. جميع الحقوق محفوظة.</div>
+    <div class="footer-payments">
+      <span class="payment-icon">mada</span>
+      <span class="payment-icon">Visa</span>
+      <span class="payment-icon">Apple Pay</span>
+      <span class="payment-icon">Tabby</span>
+      <span class="payment-icon">Tamara</span>
+    </div>
+  </div>
+</footer>
+
+<!-- AI Assistant Widget -->
+<div class="ai-assistant-widget">
+  <button class="ai-btn" onclick="toggleAI()" title="مساعد الذكاء الاصطناعي">🤖</button>
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-panel-header">
+      <div>
+        <h3>🌟 مساعد بن صديق</h3>
+        <p>سأساعدك في اختيار القماش المثالي</p>
+      </div>
+    </div>
+    <div class="ai-panel-body" id="ai-messages">
+      <div class="ai-message">
+        مرحبًا! أنا مساعدك الذكي في بن صديق للأقمشة. 
+        أخبريني عن المناسبة وسأوصي لك بأفضل الأقمشة 🌹
+      </div>
+    </div>
+    <div class="ai-panel-input">
+      <input type="text" id="ai-input" placeholder="اكتبي سؤالك هنا..." onkeypress="if(event.key==='Enter')sendAI()">
+      <button onclick="sendAI()">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// LOADER
+// ============================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity 0.8s ease';
+    setTimeout(() => {
+      loader.style.display = 'none';
+      initAnimations();
+    }, 800);
+  }, 2000);
+});
+
+// ============================================
+// CURSOR
+// ============================================
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursor-follower');
+let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 4 + 'px';
+  cursor.style.top = mouseY - 4 + 'px';
+});
+
+function animateFollower() {
+  followerX += (mouseX - followerX) * 0.12;
+  followerY += (mouseY - followerY) * 0.12;
+  follower.style.left = followerX - 15 + 'px';
+  follower.style.top = followerY - 15 + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+
+// Hover effects on interactive elements
+document.querySelectorAll('a, button, .product-card, .category-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    follower.style.transform = 'scale(1.5)';
+    follower.style.opacity = '0.3';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    follower.style.transform = 'scale(1)';
+    follower.style.opacity = '0.6';
+  });
+});
+
+// ============================================
+// NAVBAR SCROLL
+// ============================================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// ============================================
+// THEME TOGGLE
+// ============================================
+let isDark = false;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = isDark ? '☀️ فاتح' : '🌙 داكن';
+}
+
+// ============================================
+// HERO CANVAS - ANIMATED PARTICLES
+// ============================================
+function initHeroCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = [];
+  const PARTICLE_COUNT = 80;
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.size = Math.random() * 2 + 0.5;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.color = Math.random() > 0.6 
+        ? `rgba(192,57,43,${this.opacity})` 
+        : `rgba(189,195,199,${this.opacity * 0.5})`;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+  // Fabric wave lines
+  let waveTime = 0;
+  function drawFabricLines() {
+    for (let i = 0; i < 8; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(192,57,43,${0.03 + i * 0.005})`;
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= canvas.width; x += 5) {
+        const y = (canvas.height / 8) * (i + 1)
+          + Math.sin((x / 120) + waveTime + i * 0.5) * 30
+          + Math.sin((x / 80) + waveTime * 1.3 + i) * 15;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function connectParticles() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(192,57,43,${0.08 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(10,10,10,0.95)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    waveTime += 0.008;
+    drawFabricLines();
+    connectParticles();
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ============================================
+// 3D FABRIC CANVAS (Three.js)
+// ============================================
+function init3DFabric() {
+  const canvas = document.getElementById('fabric-canvas-3d');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
+  camera.position.set(0, 0, 4);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+  scene.add(ambientLight);
+
+  const spotLight = new THREE.SpotLight(0xffffff, 2);
+  spotLight.position.set(3, 5, 3);
+  spotLight.castShadow = true;
+  scene.add(spotLight);
+
+  const rimLight = new THREE.PointLight(0xC0392B, 1.5, 10);
+  rimLight.position.set(-3, 2, -2);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.PointLight(0xBDC3C7, 0.8, 10);
+  fillLight.position.set(2, -2, 2);
+  scene.add(fillLight);
+
+  // Dress-like shape using lathe geometry
+  const points = [];
+  const shapeData = [
+    [0.0, 2.2],  // top center
+    [0.3, 1.8],  // shoulder
+    [0.5, 1.2],  // bust
+    [0.4, 0.6],  // waist
+    [0.5, 0.0],  // hip
+    [0.8, -0.8], // skirt flare
+    [1.2, -1.8], // hem
+    [1.4, -2.2], // bottom
+  ];
+
+  shapeData.forEach(([x, y]) => points.push(new THREE.Vector2(x, y)));
+
+  const geometry = new THREE.LatheGeometry(points, 64);
+
+  let currentColor = new THREE.Color(0xC0392B);
+  let currentFabric = 'silk';
+  let animMode = 'wave';
+
+  const material = new THREE.MeshStandardMaterial({
+    color: currentColor,
+    metalness: 0.3,
+    roughness: 0.3,
+    side: THREE.DoubleSide,
+  });
+
+  const dress = new THREE.Mesh(geometry, material);
+  dress.castShadow = true;
+  scene.add(dress);
+
+  // Fabric particle system (floating sparkles)
+  const particleGeo = new THREE.BufferGeometry();
+  const particleCount = 200;
+  const positions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const r = 0.5 + Math.random() * 1.5;
+    positions[i * 3] = Math.cos(theta) * r;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 4;
+    positions[i * 3 + 2] = Math.sin(theta) * r;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const particleMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.02, transparent: true, opacity: 0.4 });
+  const particles3D = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles3D);
+
+  // Mouse interaction
+  let isDragging = false, prevMouseX = 0, prevMouseY = 0;
+  let rotY = 0, rotX = 0;
+
+  canvas.addEventListener('mousedown', (e) => { isDragging = true; prevMouseX = e.clientX; prevMouseY = e.clientY; });
+  canvas.addEventListener('mouseup', () => isDragging = false);
+  canvas.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevMouseX;
+    const dy = e.clientY - prevMouseY;
+    rotY += dx * 0.01;
+    rotX += dy * 0.005;
+    prevMouseX = e.clientX;
+    prevMouseY = e.clientY;
+  });
+
+  canvas.addEventListener('touchstart', (e) => { isDragging = true; prevMouseX = e.touches[0].clientX; prevMouseY = e.touches[0].clientY; });
+  canvas.addEventListener('touchend', () => isDragging = false);
+  canvas.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const dx = e.touches[0].clientX - prevMouseX;
+    rotY += dx * 0.01;
+    prevMouseX = e.touches[0].clientX;
+  });
+
+  // Responsive
+  window.addEventListener('resize', () => {
+    if (canvas.offsetWidth === 0) return;
+    renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+    camera.aspect = canvas.offsetWidth / canvas.offsetHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.016;
+
+    if (!isDragging) rotY += 0.005;
+
+    dress.rotation.y = rotY;
+    dress.rotation.x = rotX * 0.3;
+
+    // Fabric animation modes
+    if (animMode === 'wave') {
+      const pos = geometry.attributes.position;
+      const original = shapeData;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const wave = Math.sin(y * 2 + time * 2) * 0.03;
+        pos.setX(i, x + wave);
+      }
+      pos.needsUpdate = true;
+    } else if (animMode === 'flow') {
+      dress.rotation.z = Math.sin(time * 0.8) * 0.05;
+    }
+
+    // Animate rim light color
+    rimLight.color.setHSL(0.0, 0.9, 0.3 + Math.sin(time) * 0.1);
+
+    // Particle rotation
+    particles3D.rotation.y = time * 0.1;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Expose controls
+  window.fabricControls = {
+    setColor: (hex) => {
+      currentColor = new THREE.Color(hex);
+      material.color = currentColor;
+      rimLight.color = new THREE.Color(hex);
+    },
+    setFabric: (type) => {
+      currentFabric = type;
+      const props = {
+        silk:   { metalness: 0.6, roughness: 0.1 },
+        velvet: { metalness: 0.1, roughness: 0.9 },
+        chiffon:{ metalness: 0.1, roughness: 0.4 },
+        satin:  { metalness: 0.7, roughness: 0.05 },
+        crepe:  { metalness: 0.0, roughness: 0.7 },
+        lace:   { metalness: 0.2, roughness: 0.6 },
+      };
+      if (props[type]) {
+        material.metalness = props[type].metalness;
+        material.roughness = props[type].roughness;
+      }
+    },
+    setAnimation: (mode) => { animMode = mode; },
+  };
+}
+
+// ============================================
+// CONTROL FUNCTIONS
+// ============================================
+function selectFabric(btn, type) {
+  document.querySelectorAll('.fabric-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (window.fabricControls) window.fabricControls.setFabric(type);
+}
+
+function selectColor(el, hex) {
+  document.querySelectorAll('.palette-color').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  if (window.fabricControls) window.fabricControls.setColor(hex);
+}
+
+function setAnimation(btn, mode) {
+  document.querySelectorAll('.anim-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (window.fabricControls) window.fabricControls.setAnimation(mode);
+}
+
+// ============================================
+// CART
+// ============================================
+function openCart() {
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function addToCart(name) {
+  // Show feedback
+  const btn = event.target;
+  btn.textContent = '✓ تمت الإضافة';
+  btn.style.background = 'rgba(39,174,96,0.85)';
+  setTimeout(() => {
+    btn.textContent = '+ أضيفي للسلة';
+    btn.style.background = '';
+  }, 1500);
+}
+
+// ============================================
+// WISHLIST
+// ============================================
+function toggleWish(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+  btn.style.color = btn.classList.contains('active') ? 'var(--red-primary)' : '';
+}
+
+// ============================================
+// AI ASSISTANT
+// ============================================
+function toggleAI() {
+  document.getElementById('ai-panel').classList.toggle('open');
+}
+
+const aiResponses = [
+  'بناءً على ما ذكرتِه، أنصحك بـ الحرير الطبيعي باللون العنابي - مثالي للمناسبات الرسمية 🌹',
+  'للأفراح والسهرات، المخمل الملكي هو الخيار الأمثل. لديك تشكيلة رائعة بالألوان الغامقة ✨',
+  'الشيفون الإيطالي رائع للملابس اليومية والسفر، خفيف وأنيق في آن واحد 🌸',
+  'نعم! لدينا مجموعة رائعة من الأقمشة المناسبة لأزياء العرايس. تفضلي قسم الحرير والدانتيل 💍',
+  'أقدر أساعدك في اختيار القماش المثالي. أخبريني عن المناسبة والميزانية! 💎',
+];
+let aiIdx = 0;
+
+function sendAI() {
+  const input = document.getElementById('ai-input');
+  const messages = document.getElementById('ai-messages');
+  if (!input.value.trim()) return;
+
+  // Add user message
+  const userMsg = document.createElement('div');
+  userMsg.style.cssText = 'background:var(--gradient-red);color:white;border-radius:8px 8px 0 8px;padding:10px 14px;font-family:var(--font-arabic);font-size:13px;margin-bottom:10px;direction:rtl;text-align:right;';
+  userMsg.textContent = input.value;
+  messages.appendChild(userMsg);
+  input.value = '';
+
+  // Add AI response
+  setTimeout(() => {
+    const aiMsg = document.createElement('div');
+    aiMsg.className = 'ai-message';
+    aiMsg.textContent = aiResponses[aiIdx % aiResponses.length];
+    aiIdx++;
+    messages.appendChild(aiMsg);
+    messages.scrollTop = messages.scrollHeight;
+  }, 800);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// ============================================
+// SCROLL ANIMATIONS
+// ============================================
+function initAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Counter animation
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseInt(counter.getAttribute('data-target'));
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          counter.textContent = Math.floor(current);
+        }, 30);
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+}
+
+// ============================================
+// INIT
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroCanvas();
+  // Init 3D after a short delay to ensure canvas is sized
+  setTimeout(init3DFabric, 500);
+});
+</script>
+</body>
+</html>

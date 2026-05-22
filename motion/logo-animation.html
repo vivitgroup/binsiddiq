@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIN SEDDIK FABRIC — Logo Motion</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0A0A0A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* ── CANVAS BG ── */
+canvas.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── SCENE ── */
+.scene {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── RINGS ── */
+.ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: ringIn 2s 0.2s ease forwards;
+}
+.ring-1 { width: 500px; height: 500px; border: 1px solid rgba(192,57,43,.08); }
+.ring-2 { width: 560px; height: 560px; border: 1px solid rgba(255,255,255,.025); animation-delay: 0.4s; }
+.ring-3 {
+  width: 540px; height: 540px;
+  border: 1px dashed rgba(192,57,43,.05);
+  animation: ringIn 2s 0.6s ease forwards, ringRotate 30s 1s linear infinite;
+}
+@keyframes ringIn { to { opacity: 1; } }
+@keyframes ringRotate { to { transform: rotate(360deg); } }
+
+/* ── LOGO CONTAINER ── */
+.logo-wrap {
+  position: relative;
+  width: 300px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* actual logo image */
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.6) translateY(30px);
+  filter:
+    drop-shadow(0 0 30px rgba(192,57,43,.5))
+    drop-shadow(0 0 70px rgba(192,57,43,.25))
+    drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  animation: logoReveal 1.2s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes logoReveal {
+  0%   { opacity: 0; transform: scale(0.6) translateY(30px); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* shimmer over logo */
+.logo-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 20%,
+    rgba(255,255,255,.22) 48%,
+    rgba(255,255,255,.06) 52%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translateX(-120%) translateY(-120%);
+  animation: logoPasSweep 0.9s 1.7s ease forwards;
+}
+@keyframes logoPasSweep {
+  to { transform: translateX(120%) translateY(120%); }
+}
+
+/* glow pulse behind logo */
+.logo-glow {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(139,0,0,.25) 0%, transparent 70%);
+  opacity: 0;
+  animation: ringIn 0.8s 0.6s ease forwards, glowPulse 3s 1.5s ease infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ── SCISSORS SWEEP ── */
+.scissors-track {
+  position: absolute;
+  top: 51%;
+  left: 0; right: 0;
+  height: 3px;
+  overflow: visible;
+}
+/* the ribbon strip that gets cut */
+.ribbon-strip {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(192,57,43,.1) 10%,
+    rgba(192,57,43,.6) 50%,
+    rgba(192,57,43,.1) 90%,
+    transparent
+  );
+  border-radius: 2px;
+  animation: ribbonAppear 0s 1.3s ease forwards;
+}
+@keyframes ribbonAppear { to { width: 280px; } }
+
+/* scissors emoji that flies across */
+.scissors-fly {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-55%);
+  font-size: 32px;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(192,57,43,.6));
+  animation: scissorsFly 0.75s 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  z-index: 5;
+}
+@keyframes scissorsFly {
+  0%  { left: 0%;  opacity: 0; transform: translateY(-55%) rotate(0deg) scale(1.2); }
+  15% { opacity: 1; }
+  85% { opacity: .9; }
+  100%{ left: 100%; opacity: 0; transform: translateY(-55%) rotate(-8deg) scale(0.8); }
+}
+
+/* cut flash at midpoint */
+.cut-flash {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0; height: 3px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 20px rgba(192,57,43,1), 0 0 40px rgba(255,255,255,.4);
+  border-radius: 2px;
+  animation: cutFlash 0.25s 1.65s ease forwards;
+}
+@keyframes cutFlash {
+  0% { width: 0; opacity: 1; }
+  50% { width: 80px; opacity: 1; }
+  100% { width: 80px; opacity: 0; }
+}
+
+/* ── SPARKS ── */
+.sparks-container {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+}
+.sp {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.sp:nth-child(1)  { background:#E74C3C; animation: sp1 0.55s 1.66s ease forwards; }
+.sp:nth-child(2)  { background:#BDC3C7; animation: sp2 0.60s 1.66s ease forwards; }
+.sp:nth-child(3)  { background:#fff;    animation: sp3 0.50s 1.68s ease forwards; }
+.sp:nth-child(4)  { background:#C0392B; animation: sp4 0.58s 1.66s ease forwards; }
+.sp:nth-child(5)  { background:#BDC3C7; animation: sp5 0.52s 1.70s ease forwards; }
+.sp:nth-child(6)  { background:#E74C3C; animation: sp6 0.55s 1.67s ease forwards; }
+.sp:nth-child(7)  { background:#fff;    animation: sp7 0.48s 1.69s ease forwards; width:6px;height:6px; }
+.sp:nth-child(8)  { background:#C0392B; animation: sp8 0.60s 1.65s ease forwards; }
+@keyframes sp1 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(-55px,-65px)} }
+@keyframes sp2 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(60px,-60px)} }
+@keyframes sp3 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(75px,15px)} }
+@keyframes sp4 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(-65px,35px)} }
+@keyframes sp5 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(35px,70px)} }
+@keyframes sp6 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(-40px,-75px)} }
+@keyframes sp7 { 0%{opacity:1;transform:translate(0,0)scale(1)} 100%{opacity:0;transform:translate(15px,-80px)scale(0)} }
+@keyframes sp8 { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(-70px,10px)} }
+
+/* ── TEXT BLOCK ── */
+.brand-block {
+  margin-top: 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: textRise 0.9s 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes textRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0.6em;
+  color: rgba(255,255,255,.88);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.brand-name strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+.divider {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C0392B, transparent);
+  margin: 14px auto;
+  animation: dividerGrow 0.7s 2.1s ease forwards;
+}
+@keyframes dividerGrow { to { width: 200px; } }
+
+.brand-sub {
+  font-size: 13px;
+  letter-spacing: 0.45em;
+  color: #C0392B;
+  text-transform: uppercase;
+  font-family: 'Georgia', serif;
+}
+
+.brand-ar {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,.18);
+  margin-top: 8px;
+  font-family: 'Segoe UI', sans-serif;
+  opacity: 0;
+  animation: ringIn 1s 2.5s forwards;
+}
+
+/* ── CORNER MARKS ── */
+.corner-mark {
+  position: fixed;
+  width: 28px; height: 28px;
+  opacity: 0;
+  animation: ringIn 0.5s 2.3s forwards;
+}
+.corner-mark.tl { top: 24px; right: 24px; border-top: 1px solid rgba(192,57,43,.3); border-right: 1px solid rgba(192,57,43,.3); }
+.corner-mark.tr { top: 24px; left: 24px;  border-top: 1px solid rgba(192,57,43,.3); border-left: 1px solid rgba(192,57,43,.3); }
+.corner-mark.bl { bottom: 24px; right: 24px; border-bottom: 1px solid rgba(192,57,43,.3); border-right: 1px solid rgba(192,57,43,.3); }
+.corner-mark.br { bottom: 24px; left: 24px;  border-bottom: 1px solid rgba(192,57,43,.3); border-left: 1px solid rgba(192,57,43,.3); }
+
+/* ── REPLAY / SKIP ── */
+.controls {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  animation: ringIn 0.5s 3.2s forwards;
+}
+.ctrl-btn {
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .3s;
+  font-family: 'Segoe UI', sans-serif;
+  text-decoration: none;
+}
+.ctrl-replay {
+  background: rgba(192,57,43,.15);
+  border: 1px solid rgba(192,57,43,.3);
+  color: rgba(255,255,255,.6);
+}
+.ctrl-replay:hover { background: rgba(192,57,43,.3); color: #fff; }
+.ctrl-site {
+  background: linear-gradient(135deg, #8B0000, #C0392B);
+  border: 1px solid rgba(192,57,43,.5);
+  color: #fff;
+  font-weight: 700;
+}
+.ctrl-site:hover { opacity: .85; transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<!-- Animated particle BG -->
+<canvas class="bg-canvas" id="bgCanvas"></canvas>
+
+<!-- Rings -->
+<div class="ring ring-1"></div>
+<div class="ring ring-2"></div>
+<div class="ring ring-3"></div>
+
+<!-- Corner marks -->
+<div class="corner-mark tl"></div>
+<div class="corner-mark tr"></div>
+<div class="corner-mark bl"></div>
+<div class="corner-mark br"></div>
+
+<!-- MAIN SCENE -->
+<div class="scene">
+
+  <!-- LOGO -->
+  <div class="logo-wrap">
+    <div class="logo-glow"></div>
+    <img
+      src="../logo.jpeg"
+      alt="BIN SEDDIK FABRIC"
+      class="logo-img"
+      id="logoImg"
+    >
+    <div class="logo-shimmer"></div>
+
+    <!-- SCISSORS SWEEP -->
+    <div class="scissors-track">
+      <div class="ribbon-strip"></div>
+      <div class="scissors-fly">✂</div>
+      <div class="cut-flash"></div>
+    </div>
+
+    <!-- SPARKS -->
+    <div class="sparks-container">
+      <div class="sp"></div><div class="sp"></div>
+      <div class="sp"></div><div class="sp"></div>
+      <div class="sp"></div><div class="sp"></div>
+      <div class="sp"></div><div class="sp"></div>
+    </div>
+  </div>
+
+  <!-- BRAND TEXT -->
+  <div class="brand-block">
+    <div class="brand-name">BIN <strong>SEDDIK</strong> FABRIC</div>
+    <div class="divider"></div>
+    <div class="brand-sub">Premium Quality</div>
+    <div class="brand-ar">ينبع • المملكة العربية السعودية • Since 2010</div>
+  </div>
+
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <button class="ctrl-btn ctrl-replay" onclick="location.reload()">↺ إعادة</button>
+  <a href="../index.html" class="ctrl-btn ctrl-site">الذهاب للموقع ←</a>
+</div>
+
+<script>
+// ── Particle canvas background ──
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const particles = Array.from({length: 60}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  vx: (Math.random() - .5) * .4,
+  vy: (Math.random() - .5) * .4,
+  r: Math.random() * 1.5 + .4,
+  a: Math.random() * .35 + .05,
+  c: Math.random() > .6 ? '#C0392B' : '#BDC3C7'
+}));
+
+function drawFrame() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0A0A0A';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // wave fabric lines
+  const t = Date.now() * .0007;
+  for (let i = 0; i < 7; i++) {
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(192,57,43,${.015 + i * .004})`;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= canvas.width; x += 6) {
+      const y = canvas.height * (.15 + i * .12)
+        + Math.sin(x / 130 + t + i * .6) * 25
+        + Math.sin(x / 80 + t * 1.4 + i) * 12;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // particles
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.c.replace(')', `,${p.a})`).replace('rgb', 'rgba').replace('#C0392B', `rgba(192,57,43,${p.a})`).replace('#BDC3C7', `rgba(189,195,199,${p.a * .5})`);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+// ── Auto navigate after full anim ──
+const auto = new URLSearchParams(location.search).get('auto');
+if (auto === '1') {
+  setTimeout(() => { location.href = '../index.html'; }, 4500);
+}
+</script>
+</body>
+</html>

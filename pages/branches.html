@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروعنا | BIN SEDDIK FABRIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#C0392B; --red-dark:#8B0000; --red-light:#E74C3C;
+  --silver:#BDC3C7; --white:#FDFCFB; --cream:#F5F0EB;
+  --text:#1A1A1A; --text-2:#555; --text-3:#888;
+  --border:rgba(192,57,43,0.12); --dark:#0A0A0A;
+  --grad-red:linear-gradient(135deg,#8B0000,#C0392B,#E74C3C);
+  --font:'Almarai',sans-serif; --display:'Playfair Display',serif;
+}
+[data-theme="dark"]{--white:#0A0A0A;--cream:#111;--text:#F0EDEA;--text-2:#BDC3C7;--text-3:#808B96;--border:rgba(192,57,43,.22);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--white);color:var(--text);direction:rtl;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:var(--grad-red);border-radius:2px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,252,251,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+[data-theme="dark"] nav{background:rgba(10,10,10,.93);}
+.nav-logo{text-decoration:none;}
+.logo-en{font-family:var(--display);font-size:18px;font-weight:700;background:var(--grad-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.15em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;font-size:13px;color:var(--text-2);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--red);}
+.nav-right{display:flex;gap:14px;align-items:center;}
+.nav-btn{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text-2);padding:6px;transition:color .2s;}
+.nav-btn:hover{color:var(--red);}
+
+/* HERO */
+.branches-hero{padding:120px 48px 64px;background:var(--dark);position:relative;overflow:hidden;text-align:center;}
+.hero-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,rgba(192,57,43,.3) 0,rgba(192,57,43,.3) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,rgba(192,57,43,.3) 0,rgba(192,57,43,.3) 1px,transparent 1px,transparent 60px);}
+.branches-hero h1{position:relative;font-family:var(--display);font-size:clamp(40px,6vw,72px);font-weight:300;color:white;margin-bottom:12px;}
+.branches-hero h1 em{font-style:italic;background:var(--grad-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.branches-hero p{position:relative;font-size:16px;color:rgba(255,255,255,.5);max-width:500px;margin:0 auto 32px;line-height:1.8;}
+.hero-stats{display:flex;justify-content:center;gap:64px;position:relative;}
+.hstat-num{font-family:var(--display);font-size:36px;font-weight:600;background:var(--grad-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.hstat-label{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;}
+
+/* SEARCH BAR */
+.branch-search-wrap{background:var(--cream);padding:32px 48px;border-bottom:1px solid var(--border);}
+[data-theme="dark"] .branch-search-wrap{background:var(--cream);}
+.branch-search{display:flex;gap:12px;max-width:600px;margin:0 auto;}
+.search-input{flex:1;padding:14px 20px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-family:var(--font);font-size:14px;outline:none;direction:rtl;transition:border-color .2s;}
+.search-input:focus{border-color:var(--red);}
+.search-btn{padding:14px 28px;background:var(--grad-red);color:white;border:none;border-radius:8px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .3s ease;}
+.search-btn:hover{opacity:.9;transform:translateY(-1px);}
+.city-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;max-width:600px;margin:16px auto 0;}
+.city-pill{padding:6px 16px;border:1px solid var(--border);border-radius:20px;background:none;font-family:var(--font);font-size:12px;color:var(--text-2);cursor:pointer;transition:all .2s;}
+.city-pill:hover,.city-pill.active{background:var(--grad-red);border-color:transparent;color:white;}
+
+/* MAP AREA */
+.map-section{display:grid;grid-template-columns:400px 1fr;min-height:600px;}
+.branches-list-panel{border-left:1px solid var(--border);overflow-y:auto;max-height:700px;}
+.branch-list-item{padding:24px 28px;border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s;position:relative;}
+.branch-list-item:hover,.branch-list-item.active{background:rgba(192,57,43,.04);border-right:3px solid var(--red);}
+.branch-list-item.active{border-right-color:var(--red);}
+.branch-num{font-family:var(--display);font-size:11px;color:var(--red);letter-spacing:.2em;margin-bottom:6px;}
+.branch-name{font-family:var(--display);font-size:18px;font-weight:400;color:var(--text);margin-bottom:4px;}
+.branch-name-ar{font-size:13px;color:var(--red);margin-bottom:8px;}
+.branch-addr{font-size:12px;color:var(--text-3);line-height:1.7;margin-bottom:8px;}
+.branch-meta{display:flex;gap:16px;align-items:center;}
+.branch-status-dot{width:7px;height:7px;border-radius:50%;background:#27AE60;animation:pulse 2s infinite;flex-shrink:0;}
+.branch-status-label{font-size:11px;color:#27AE60;}
+.branch-distance{font-size:11px;color:var(--text-3);}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+
+/* MAP VISUAL */
+.map-visual{background:var(--dark);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.map-svg-wrap{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;}
+.sa-map{width:min(500px,90%);opacity:.15;fill:rgba(192,57,43,.3);}
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:all .3s ease;}
+.map-pin:hover .pin-dot{transform:scale(1.3);}
+.pin-dot{width:18px;height:18px;border-radius:50%;background:var(--grad-red);border:2px solid white;box-shadow:0 0 0 4px rgba(192,57,43,.25);transition:all .3s ease;animation:pinPulse 3s infinite;}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 4px rgba(192,57,43,.25);}50%{box-shadow:0 0 0 8px rgba(192,57,43,.1);}}
+.pin-label{font-size:10px;color:white;background:rgba(10,10,10,.7);padding:3px 8px;border-radius:10px;margin-top:4px;white-space:nowrap;backdrop-filter:blur(10px);}
+.active-marker .pin-dot{background:white;border-color:var(--red);box-shadow:0 0 0 6px rgba(192,57,43,.4);}
+
+/* BRANCH DETAIL CARD */
+.branch-detail{background:var(--white);padding:48px;border-top:1px solid var(--border);}
+.branch-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;}
+.detail-card{background:var(--cream);padding:24px;border-radius:8px;border:1px solid var(--border);}
+.detail-card-icon{font-size:28px;margin-bottom:12px;}
+.detail-card-title{font-size:12px;color:var(--text-3);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;}
+.detail-card-value{font-size:14px;color:var(--text);line-height:1.7;}
+.branch-detail-title{font-family:var(--display);font-size:32px;font-weight:400;color:var(--text);margin-bottom:8px;}
+.branch-detail-ar{font-size:16px;color:var(--red);margin-bottom:28px;}
+.branch-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.action-btn-main{padding:13px 28px;background:var(--grad-red);color:white;border:none;border-radius:4px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.action-btn-main:hover{opacity:.9;transform:translateY(-1px);}
+.action-btn-sec{padding:12px 24px;border:1px solid var(--border);background:none;color:var(--text-2);border-radius:4px;font-family:var(--font);font-size:14px;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;}
+.action-btn-sec:hover{border-color:var(--red);color:var(--red);}
+
+@media(max-width:992px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .branches-hero{padding:100px 20px 48px;}
+  .hero-stats{gap:32px;}
+  .branch-search-wrap{padding:24px 20px;}
+  .map-section{grid-template-columns:1fr;}
+  .map-visual{height:400px;}
+  .branch-detail{padding:28px 20px;}
+  .branch-detail-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-en">BIN SEDDIK</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">الرئيسية</a></li>
+    <li><a href="shop.html">الأقمشة</a></li>
+    <li><a href="../index.html#new-collection">الكولكشن</a></li>
+    <li><a href="branches.html" class="active">الفروع</a></li>
+    <li><a href="../index.html#about">من نحن</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'':'dark')">🌙</button>
+    <button class="nav-btn">🛍️</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="branches-hero">
+  <div class="hero-pattern"></div>
+  <h1>Our <em>Branches</em></h1>
+  <p>فروعنا منتشرة في أكبر مدن المملكة لتكوني دائمًا قريبة من عالم الأقمشة الفاخرة</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hstat-num">٦</div>
+      <div class="hstat-label">فروع نشطة</div>
+    </div>
+    <div>
+      <div class="hstat-num">٢٤/٧</div>
+      <div class="hstat-label">دعم إلكتروني</div>
+    </div>
+    <div>
+      <div class="hstat-num">٣ أيام</div>
+      <div class="hstat-label">توصيل لكل المملكة</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="branch-search-wrap">
+  <div class="branch-search">
+    <input type="text" class="search-input" placeholder="ابحثي عن فرع بالمدينة أو الحي...">
+    <button class="search-btn">🔍 بحث</button>
+  </div>
+  <div class="city-pills">
+    <button class="city-pill active" onclick="filterCity('all', this)">الكل</button>
+    <button class="city-pill" onclick="filterCity('yanbu', this)">ينبع</button>
+    <button class="city-pill" onclick="filterCity('riyadh', this)">الرياض</button>
+    <button class="city-pill" onclick="filterCity('jeddah', this)">جدة</button>
+    <button class="city-pill" onclick="filterCity('madinah', this)">المدينة</button>
+    <button class="city-pill" onclick="filterCity('dammam', this)">الدمام</button>
+    <button class="city-pill" onclick="filterCity('taif', this)">الطائف</button>
+  </div>
+</div>
+
+<!-- MAP + LIST -->
+<div class="map-section">
+
+  <!-- BRANCHES LIST -->
+  <div class="branches-list-panel" id="branches-list">
+    <!-- rendered by JS -->
+  </div>
+
+  <!-- MAP VISUAL -->
+  <div class="map-visual" id="map-visual">
+    <!-- Stylized Saudi Arabia representation -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(139,0,0,.15) 0%,transparent 70%);"></div>
+
+    <!-- City pins positioned approximately on KSA map -->
+    <div style="position:relative;width:100%;height:100%;max-width:600px;margin:auto;">
+      <svg viewBox="0 0 600 500" style="position:absolute;inset:0;width:100%;height:100%;opacity:.08;">
+        <!-- Rough Saudi Arabia outline -->
+        <path d="M80,150 L120,80 L200,60 L280,50 L360,70 L420,100 L480,160 L500,230 L490,300 L460,360 L420,400 L380,430 L320,450 L280,440 L240,410 L200,380 L160,340 L120,300 L90,250 Z" fill="rgba(192,57,43,.5)" stroke="rgba(192,57,43,.3)" stroke-width="2"/>
+      </svg>
+
+      <!-- Yanbu pin -->
+      <div class="map-pin active-marker" style="left:18%;top:42%;" onclick="selectBranch(0)" id="pin-0">
+        <div class="pin-dot"></div>
+        <div class="pin-label">ينبع</div>
+      </div>
+      <!-- Madinah pin -->
+      <div class="map-pin" style="left:28%;top:35%;" onclick="selectBranch(3)" id="pin-3">
+        <div class="pin-dot"></div>
+        <div class="pin-label">المدينة</div>
+      </div>
+      <!-- Jeddah pin -->
+      <div class="map-pin" style="left:15%;top:55%;" onclick="selectBranch(2)" id="pin-2">
+        <div class="pin-dot"></div>
+        <div class="pin-label">جدة</div>
+      </div>
+      <!-- Riyadh pin -->
+      <div class="map-pin" style="left:55%;top:48%;" onclick="selectBranch(1)" id="pin-1">
+        <div class="pin-dot"></div>
+        <div class="pin-label">الرياض</div>
+      </div>
+      <!-- Dammam pin -->
+      <div class="map-pin" style="left:72%;top:40%;" onclick="selectBranch(4)" id="pin-4">
+        <div class="pin-dot"></div>
+        <div class="pin-label">الدمام</div>
+      </div>
+      <!-- Taif pin -->
+      <div class="map-pin" style="left:22%;top:60%;" onclick="selectBranch(5)" id="pin-5">
+        <div class="pin-dot"></div>
+        <div class="pin-label">الطائف</div>
+      </div>
+
+      <!-- Map label -->
+      <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.3em;text-transform:uppercase;font-family:var(--font);">المملكة العربية السعودية</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BRANCH DETAIL -->
+<div class="branch-detail" id="branch-detail">
+  <!-- rendered by JS -->
+</div>
+
+<script>
+const BRANCHES = [
+  {
+    id: 0, city: 'yanbu', en: 'Yanbu', ar: 'ينبع', tag: 'الفرع الرئيسي',
+    address: 'طريق الملك عبدالعزيز، شارع التجارة، بجوار مجمع البحر',
+    area: 'حي الروضة',
+    phone: '٠١٤-٣٢٢ ٥٥٥٥', whatsapp: '٠٥٥٥-١٢٣ ٤٥٦',
+    hours: 'السبت – الخميس: ٩ص – ١١م\nالجمعة: ٤م – ١١م',
+    size: '٨٠٠ م²', parking: 'مواقف مجانية',
+    services: ['قطع حسب الطلب', 'استشارة مجانية', 'شحن يومي', 'مستشار أقمشة'],
+    open: true,
+  },
+  {
+    id: 1, city: 'riyadh', en: 'Riyadh', ar: 'الرياض', tag: 'فرع العليا',
+    address: 'طريق الملك فهد، حي العليا، مقابل البرج التجاري',
+    area: 'حي العليا',
+    phone: '٠١١-٤٤٤ ٧٧٧٧', whatsapp: '٠٥٥٥-٢٣٤ ٥٦٧',
+    hours: 'يوميًا: ١٠ص – ١٢م',
+    size: '٦٥٠ م²', parking: 'مواقف المجمع',
+    services: ['قطع حسب الطلب', 'استشارة مجانية', 'شحن يومي'],
+    open: true,
+  },
+  {
+    id: 2, city: 'jeddah', en: 'Jeddah', ar: 'جدة', tag: 'فرع التحلية',
+    address: 'شارع التحلية، حي الروضة، بالقرب من فندق هيلتون',
+    area: 'حي الروضة',
+    phone: '٠١٢-٦٦٦ ٩٩٩٩', whatsapp: '٠٥٥٥-٣٤٥ ٦٧٨',
+    hours: 'السبت – الخميس: ٩ص – ١١م',
+    size: '٧٢٠ م²', parking: 'مواقف مجانية',
+    services: ['قطع حسب الطلب', 'استشارة مجانية', 'شحن يومي', 'تصميم عبايات'],
+    open: true,
+  },
+  {
+    id: 3, city: 'madinah', en: 'Madinah', ar: 'المدينة المنورة', tag: 'فرع العزيزية',
+    address: 'طريق الملك عبدالله، منطقة العزيزية، مول السلام',
+    area: 'العزيزية',
+    phone: '٠١٤-٨٤٤ ١١١١', whatsapp: '٠٥٥٥-٤٥٦ ٧٨٩',
+    hours: 'يوميًا: ٩ص – ١١م',
+    size: '٥٠٠ م²', parking: 'مواقف المول',
+    services: ['قطع حسب الطلب', 'استشارة مجانية', 'شحن يومي'],
+    open: true,
+  },
+  {
+    id: 4, city: 'dammam', en: 'Dammam', ar: 'الدمام', tag: 'فرع النزهة',
+    address: 'طريق الأمير محمد، حي النزهة، بالقرب من مجمع الراشد',
+    area: 'حي النزهة',
+    phone: '٠١٣-٨٣٣ ٦٦٦٦', whatsapp: '٠٥٥٥-٥٦٧ ٨٩٠',
+    hours: 'السبت – الخميس: ١٠ص – ١٢م',
+    size: '٤٨٠ م²', parking: 'مواقف مجانية',
+    services: ['قطع حسب الطلب', 'استشارة مجانية', 'شحن يومي'],
+    open: true,
+  },
+  {
+    id: 5, city: 'taif', en: 'Taif', ar: 'الطائف', tag: 'فرع السلامة',
+    address: 'حي السلامة، شارع الملك فيصل، قرب سوق العروبة',
+    area: 'حي السلامة',
+    phone: '٠١٢-٧٣٢ ٤٤٤٤', whatsapp: '٠٥٥٥-٦٧٨ ٩٠١',
+    hours: 'يوميًا: ٩ص – ١١م',
+    size: '٤٢٠ م²', parking: 'الشارع',
+    services: ['قطع حسب الطلب', 'استشارة مجانية'],
+    open: true,
+  },
+];
+
+let activeBranch = 0;
+
+function renderList(branches) {
+  document.getElementById('branches-list').innerHTML = branches.map((b, i) => `
+    <div class="branch-list-item ${b.id === activeBranch ? 'active' : ''}" onclick="selectBranch(${b.id})" id="item-${b.id}">
+      <div class="branch-num">٠${b.id + 1} • ${b.tag}</div>
+      <div class="branch-name">${b.en}</div>
+      <div class="branch-name-ar">${b.ar}</div>
+      <div class="branch-addr">${b.address}</div>
+      <div class="branch-meta">
+        <div class="branch-status-dot"></div>
+        <span class="branch-status-label">مفتوح الآن</span>
+        <span class="branch-distance">•</span>
+        <span class="branch-distance">${b.size} مساحة</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDetail(b) {
+  document.getElementById('branch-detail').innerHTML = `
+    <div class="branch-detail-title">${b.en} Branch</div>
+    <div class="branch-detail-ar">${b.ar} • ${b.tag}</div>
+    <div class="branch-detail-grid">
+      <div class="detail-card">
+        <div class="detail-card-icon">📍</div>
+        <div class="detail-card-title">العنوان</div>
+        <div class="detail-card-value">${b.address}<br><strong>${b.area}</strong></div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">🕐</div>
+        <div class="detail-card-title">ساعات العمل</div>
+        <div class="detail-card-value" style="white-space:pre-line;">${b.hours}</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">📞</div>
+        <div class="detail-card-title">التواصل</div>
+        <div class="detail-card-value">
+          هاتف: ${b.phone}<br>
+          واتساب: ${b.whatsapp}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
+      ${b.services.map(s => `<span style="padding:5px 14px;background:rgba(192,57,43,.08);color:var(--red);font-size:12px;border-radius:20px;border:1px solid rgba(192,57,43,.15);">${s}</span>`).join('')}
+    </div>
+    <div class="branch-actions">
+      <button class="action-btn-main" onclick="alert('فتح الخرائط لـ ${b.ar}')">🗺️ الوصول للفرع</button>
+      <button class="action-btn-sec" onclick="alert('واتساب: ${b.whatsapp}')">💬 واتساب</button>
+      <button class="action-btn-sec" onclick="alert('اتصال: ${b.phone}')">📞 اتصال</button>
+    </div>
+  `;
+}
+
+function selectBranch(id) {
+  activeBranch = id;
+  const b = BRANCHES.find(x => x.id === id);
+
+  // Update list
+  document.querySelectorAll('.branch-list-item').forEach(el => el.classList.remove('active'));
+  const item = document.getElementById('item-' + id);
+  if (item) { item.classList.add('active'); item.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+
+  // Update pins
+  document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('active-marker'));
+  const pin = document.getElementById('pin-' + id);
+  if (pin) pin.classList.add('active-marker');
+
+  // Render detail
+  renderDetail(b);
+  document.getElementById('branch-detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function filterCity(city, btn) {
+  document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = city === 'all' ? BRANCHES : BRANCHES.filter(b => b.city === city);
+  renderList(filtered);
+  if (filtered.length > 0) selectBranch(filtered[0].id);
+}
+
+// Init
+renderList(BRANCHES);
+renderDetail(BRANCHES[0]);
+</script>
+</body>
+</html>

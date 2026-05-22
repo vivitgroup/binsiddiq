@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تتبع الطلب | BIN SEDDIK FABRIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root { --red:#C0392B; --red-dark:#8B0000; --red-light:#E74C3C; --white:#FDFCFB; --cream:#F5F0EB; --text:#1A1A1A; --text-2:#555; --text-3:#888; --border:rgba(192,57,43,0.12); --grad-red:linear-gradient(135deg,#8B0000,#C0392B,#E74C3C); --font:'Almarai',sans-serif; --display:'Playfair Display',serif; --green:#10B981; }
+[data-theme="dark"] { --white:#0A0A0A; --cream:#111; --text:#F0EDEA; --text-2:#BDC3C7; --text-3:#808B96; --border:rgba(192,57,43,.22); }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font); background:var(--cream); color:var(--text); direction:rtl; }
+::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-thumb { background:var(--grad-red); border-radius:2px; }
+nav { background:var(--white); border-bottom:1px solid var(--border); padding:0 48px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+.logo-en { font-family:var(--display); font-size:18px; font-weight:700; background:var(--grad-red); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:.15em; text-decoration:none; display:flex; align-items:center; gap:10px; }
+.logo-en img { width:34px; height:34px; object-fit:contain; }
+.nav-btn { background:none; border:none; cursor:pointer; font-size:17px; color:var(--text-2); padding:6px; }
+.nav-btn:hover { color:var(--red); }
+
+/* HERO */
+.track-hero { background:#0A0A0A; padding:80px 48px 60px; text-align:center; position:relative; overflow:hidden; }
+.track-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(139,0,0,.2) 0%, transparent 65%); }
+.track-hero h1 { position:relative; font-family:var(--display); font-size:clamp(32px,5vw,52px); font-weight:300; color:white; margin-bottom:10px; }
+.track-hero h1 em { font-style:italic; background:var(--grad-red); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.track-hero p { position:relative; font-size:14px; color:rgba(255,255,255,.4); margin-bottom:32px; }
+
+/* SEARCH */
+.track-search { position:relative; display:flex; gap:0; max-width:500px; margin:0 auto; border-radius:8px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.3); }
+.track-input { flex:1; padding:16px 20px; border:none; background:white; color:#1A1A1A; font-family:var(--font); font-size:14px; outline:none; direction:rtl; }
+.track-btn { padding:16px 28px; background:var(--grad-red); color:white; border:none; font-family:var(--font); font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.track-btn:hover { opacity:.9; }
+
+/* BODY */
+.track-body { max-width:900px; margin:40px auto; padding:0 48px 80px; display:flex; flex-direction:column; gap:24px; }
+
+/* ORDER CARD */
+.order-card { background:var(--white); border-radius:12px; border:1px solid var(--border); overflow:hidden; }
+.order-header { padding:22px 28px; background:var(--grad-red); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.order-num-label { font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.2em; text-transform:uppercase; margin-bottom:3px; }
+.order-num-val { font-family:monospace; font-size:20px; font-weight:700; color:white; letter-spacing:.1em; }
+.order-status-badge { padding:6px 16px; border-radius:20px; font-size:12px; font-weight:700; background:rgba(255,255,255,.15); color:white; border:1px solid rgba(255,255,255,.3); }
+.order-meta { padding:20px 28px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; border-bottom:1px solid var(--border); }
+.meta-item-label { font-size:11px; color:var(--text-3); letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
+.meta-item-val { font-size:14px; font-weight:700; color:var(--text); }
+
+/* PROGRESS BAR */
+.progress-section { padding:28px 28px 0; }
+.progress-title { font-size:12px; color:var(--text-3); letter-spacing:.2em; text-transform:uppercase; margin-bottom:20px; }
+.progress-track { display:flex; align-items:center; margin-bottom:32px; }
+.prog-step { display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; position:relative; }
+.prog-step:not(:last-child)::after { content:''; position:absolute; top:16px; left:-50%; right:50%; height:2px; background:var(--border); z-index:0; transition:background .5s; }
+.prog-step.done:not(:last-child)::after { background:var(--grad-red); }
+.prog-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; position:relative; z-index:1; transition:all .3s; }
+.prog-dot.done { background:var(--grad-red); color:white; box-shadow:0 4px 15px rgba(192,57,43,.35); }
+.prog-dot.active { background:var(--grad-red); color:white; box-shadow:0 0 0 5px rgba(192,57,43,.2), 0 4px 15px rgba(192,57,43,.3); animation:activePulse 2s infinite; }
+.prog-dot.pending { background:var(--cream); color:var(--text-3); border:2px solid var(--border); }
+@keyframes activePulse { 0%,100%{box-shadow:0 0 0 5px rgba(192,57,43,.2), 0 4px 15px rgba(192,57,43,.3)} 50%{box-shadow:0 0 0 8px rgba(192,57,43,.1), 0 4px 15px rgba(192,57,43,.3)} }
+.prog-label { font-size:11px; color:var(--text-3); text-align:center; }
+.prog-label.done, .prog-label.active { color:var(--red); font-weight:700; }
+
+/* TIMELINE */
+.timeline-section { padding:0 28px 28px; }
+.timeline-title { font-size:12px; color:var(--text-3); letter-spacing:.2em; text-transform:uppercase; margin-bottom:18px; }
+.tl-item { display:flex; gap:14px; padding-bottom:20px; position:relative; }
+.tl-item:not(:last-child)::before { content:''; position:absolute; top:28px; right:13px; bottom:0; width:1px; background:var(--border); }
+.tl-dot { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; position:relative; z-index:1; }
+.tl-dot.done { background:rgba(16,185,129,.15); color:var(--green); border:1px solid rgba(16,185,129,.3); }
+.tl-dot.active { background:rgba(192,57,43,.15); color:var(--red); border:1px solid rgba(192,57,43,.3); animation:activePulse 2s infinite; }
+.tl-dot.pending { background:var(--cream); color:var(--text-3); border:1px solid var(--border); }
+.tl-content { flex:1; padding-top:3px; }
+.tl-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:2px; }
+.tl-sub { font-size:12px; color:var(--text-3); margin-bottom:2px; }
+.tl-time { font-size:11px; color:var(--text-3); }
+
+/* ITEMS */
+.items-section { padding:0 28px 28px; border-top:1px solid var(--border); }
+.items-title { font-size:12px; color:var(--text-3); letter-spacing:.2em; text-transform:uppercase; margin:20px 0 16px; }
+.order-item { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid rgba(0,0,0,.04); }
+.order-item:last-child { border-bottom:none; }
+.item-img { width:56px; height:70px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:22px; opacity:.7; flex-shrink:0; }
+.item-info { flex:1; }
+.item-name { font-size:14px; font-weight:700; color:var(--text); }
+.item-meta { font-size:12px; color:var(--text-3); }
+.item-price { font-family:var(--display); font-size:16px; font-weight:600; color:var(--red); }
+
+@media(max-width:768px) {
+  nav { padding:0 20px; }
+  .track-hero { padding:70px 20px 48px; }
+  .track-body { padding:0 20px 60px; }
+  .order-meta { grid-template-columns:1fr 1fr; }
+  .progress-track { gap:0; }
+  .prog-label { font-size:9px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="logo-en">
+    <img src="../logo.jpeg" alt="BS" onerror="this.style.display='none'">
+    BIN SEDDIK
+  </a>
+  <div style="display:flex;gap:10px;">
+    <button class="nav-btn" onclick="window.location.href='../index.html'">🏠</button>
+    <button class="nav-btn" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'':'dark')">🌙</button>
+  </div>
+</nav>
+
+<div class="track-hero">
+  <h1>Track Your <em>Order</em></h1>
+  <p>تتبعي طلبك في الوقت الفعلي</p>
+  <div class="track-search">
+    <input type="text" class="track-input" id="order-search" placeholder="أدخلي رقم الطلب... مثال: BSF-2025-1245" value="BSF-2025-1245">
+    <button class="track-btn" onclick="trackOrder()">تتبع الطلب</button>
+  </div>
+</div>
+
+<div class="track-body" id="track-body">
+  <!-- rendered by JS -->
+</div>
+
+<script>
+const SAMPLE_ORDERS = {
+  'BSF-2025-1245': {
+    num: '#BSF-2025-1245', status: 'في الطريق', statusColor: '#3B82F6',
+    date: 'اليوم ١٠:٣٠ ص', city: 'الرياض', payment: 'Apple Pay',
+    total: '٣٦٠ ر.س', carrier: 'SMSA Express',
+    trackCode: 'SMSA-4891-7623',
+    progress: 3, // 0=ordered, 1=confirmed, 2=packed, 3=shipped, 4=delivered
+    timeline: [
+      { status: 'done',    icon: '✓', title: 'تم استلام الطلب', sub: 'تأكيد الطلب برقم #BSF-2025-1245', time: 'اليوم ١٠:٣٠ ص' },
+      { status: 'done',    icon: '✓', title: 'تأكيد الدفع', sub: 'تم خصم ٣٦٠ ر.س عبر Apple Pay', time: 'اليوم ١٠:٣٥ ص' },
+      { status: 'done',    icon: '✓', title: 'جاري التجهيز', sub: 'تم تجهيز وتغليف طلبك باحترافية', time: 'اليوم ١١:١٥ ص' },
+      { status: 'active',  icon: '🚚', title: 'في الطريق إليك', sub: 'طردك مع SMSA Express — رقم التتبع: SMSA-4891-7623', time: 'اليوم ١:٠٠ م' },
+      { status: 'pending', icon: '🏠', title: 'تم التسليم', sub: 'سيصل غدًا خلال ساعات العمل', time: '—' },
+    ],
+    items: [
+      { bg: 'linear-gradient(135deg,#1B2A4A,#4A6FA5)', icon: '🌊', name: 'حرير أزرق ملكي', meta: '٣ أمتار • أزرق ملكي', price: '٣٦٠ ر.س' },
+    ]
+  },
+  'BSF-2025-1244': {
+    num: '#BSF-2025-1244', status: 'قيد التجهيز', statusColor: '#F59E0B',
+    date: 'أمس ٣:١٥ م', city: 'جدة', payment: 'mada',
+    total: '١٧٠ ر.س', carrier: 'Aramex',
+    trackCode: 'ARX-3421-9856',
+    progress: 1,
+    timeline: [
+      { status: 'done',    icon: '✓', title: 'تم استلام الطلب', sub: 'تأكيد الطلب برقم #BSF-2025-1244', time: 'أمس ٣:١٥ م' },
+      { status: 'active',  icon: '📦', title: 'جاري التجهيز', sub: 'طلبك يتم تجهيزه الآن في مستودعنا', time: 'اليوم ٩:٠٠ ص' },
+      { status: 'pending', icon: '🚚', title: 'في الطريق', sub: '—', time: '—' },
+      { status: 'pending', icon: '🏠', title: 'تم التسليم', sub: '—', time: '—' },
+    ],
+    items: [
+      { bg: 'linear-gradient(135deg,#4A0E0E,#C0392B)', icon: '🌹', name: 'مخمل عنابي', meta: '٢ متر • عنابي', price: '١٧٠ ر.س' },
+    ]
+  }
+};
+
+function trackOrder() {
+  const input = document.getElementById('order-search').value.trim().replace('#','').toUpperCase();
+  const body = document.getElementById('track-body');
+  
+  // Try to find order
+  let order = null;
+  for (const [key, val] of Object.entries(SAMPLE_ORDERS)) {
+    if (key.includes(input) || input.includes(key.split('-').pop())) {
+      order = val;
+      break;
+    }
+  }
+  
+  if (!order) {
+    body.innerHTML = `
+      <div style="text-align:center;padding:60px 20px;background:var(--white);border-radius:12px;border:1px solid var(--border);">
+        <div style="font-size:56px;margin-bottom:16px;opacity:.4;">🔍</div>
+        <div style="font-family:var(--display);font-size:22px;margin-bottom:8px;color:var(--text);">لم يُعثر على الطلب</div>
+        <div style="font-size:14px;color:var(--text-3);">تأكدي من رقم الطلب وأعيدي المحاولة</div>
+        <div style="margin-top:20px;font-size:12px;color:var(--text-3);">جربي: BSF-2025-1245 أو BSF-2025-1244</div>
+      </div>`;
+    return;
+  }
+
+  const progLabels = ['تم الطلب', 'تأكيد', 'تجهيز', 'شحن', 'تسليم'];
+  const progIcons = ['📋', '✓', '📦', '🚚', '🏠'];
+  const progSteps = progLabels.map((lbl, i) => {
+    const cls = i < order.progress ? 'done' : i === order.progress ? 'active' : 'pending';
+    return `
+      <div class="prog-step ${cls}">
+        <div class="prog-dot ${cls}">${cls === 'done' ? '✓' : progIcons[i]}</div>
+        <div class="prog-label ${cls}">${lbl}</div>
+      </div>`;
+  }).join('');
+
+  const timelineHTML = order.timeline.map(t => `
+    <div class="tl-item">
+      <div class="tl-dot ${t.status}">${t.icon}</div>
+      <div class="tl-content">
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-sub">${t.sub}</div>
+        <div class="tl-time">${t.time}</div>
+      </div>
+    </div>`).join('');
+
+  const itemsHTML = order.items.map(it => `
+    <div class="order-item">
+      <div class="item-img" style="background:${it.bg};">${it.icon}</div>
+      <div class="item-info">
+        <div class="item-name">${it.name}</div>
+        <div class="item-meta">${it.meta}</div>
+      </div>
+      <div class="item-price">${it.price}</div>
+    </div>`).join('');
+
+  body.innerHTML = `
+    <div class="order-card">
+      <div class="order-header">
+        <div>
+          <div class="order-num-label">رقم الطلب</div>
+          <div class="order-num-val">${order.num}</div>
+        </div>
+        <div class="order-status-badge">${order.status}</div>
+      </div>
+      <div class="order-meta">
+        <div>
+          <div class="meta-item-label">تاريخ الطلب</div>
+          <div class="meta-item-val" style="font-size:13px;">${order.date}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">المدينة</div>
+          <div class="meta-item-val">${order.city}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">شركة الشحن</div>
+          <div class="meta-item-val" style="font-size:13px;">${order.carrier}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">الإجمالي</div>
+          <div class="meta-item-val" style="color:var(--red);font-family:var(--display);">${order.total}</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-title">حالة الطلب</div>
+        <div class="progress-track">${progSteps}</div>
+      </div>
+
+      <div class="timeline-section">
+        <div class="timeline-title">سجل التتبع</div>
+        ${timelineHTML}
+      </div>
+
+      <div class="items-section">
+        <div class="items-title">محتويات الطلب</div>
+        ${itemsHTML}
+        <div style="margin-top:16px;padding:14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);border-radius:8px;display:flex;gap:10px;align-items:center;">
+          <span style="font-size:18px;">📱</span>
+          <div style="font-size:12px;color:var(--text-2);">
+            <strong>رقم تتبع الشحنة:</strong> <span style="font-family:monospace;color:var(--red);">${order.trackCode}</span>
+            — <a href="#" onclick="alert('سيتم فتح موقع ${order.carrier} للتتبع')" style="color:var(--red);font-size:12px;">تتبع على موقع الشركة ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button onclick="alert('سيتم فتح واتساب...')" style="flex:1;padding:12px;background:var(--grad-red);color:white;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;min-width:140px;">💬 تواصلي معنا</button>
+      <button onclick="alert('جاري طباعة الفاتورة...')" style="flex:1;padding:12px;border:1px solid var(--border);background:none;color:var(--text-2);border-radius:8px;font-family:var(--font);font-size:13px;cursor:pointer;min-width:140px;">🖨️ طباعة الفاتورة</button>
+      <a href="../index.html" style="flex:1;padding:12px;border:1px solid var(--border);background:none;color:var(--text-2);border-radius:8px;font-family:var(--font);font-size:13px;text-align:center;text-decoration:none;min-width:140px;">🛍️ مواصلة التسوق</a>
+    </div>`;
+}
+
+// Auto-track on load
+window.addEventListener('load', () => trackOrder());
+</script>
+</body>
+</html>
